@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Code Arena - Simulado de Lógica</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -24,14 +27,17 @@
       </div>
       <div class="topbar-right">
         <button class="name-pill" id="namePill" type="button" title="Definir seu nome para o ranking">
+          <i class="fa-solid fa-user" aria-hidden="true"></i>
           <span class="name-pill-label">Jogador</span>
           <span class="name-pill-value" id="namePillValue">Definir nome</span>
         </button>
         <div class="timer-pill" id="timerPill" aria-live="polite">
+          <i class="fa-solid fa-stopwatch timer-icon" aria-hidden="true"></i>
           <span class="timer-label" id="timerLabel">Tempo do bloco</span>
           <span class="timer-value" id="timerValue">60:00</span>
         </div>
         <div class="progress-pill" id="progressPill">
+          <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
           <span id="progressText">0/0 concluídos</span>
         </div>
       </div>
@@ -63,7 +69,7 @@
             <span class="meta-dot"></span>
             <span class="meta-item"><strong>1h</strong> por bloco</span>
           </div>
-          <span class="track-cta">Ver blocos <span aria-hidden="true">→</span></span>
+          <span class="track-cta">Ver blocos <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
         </button>
 
         <button class="track-card" id="choosePy" data-lang="python">
@@ -80,27 +86,27 @@
             <span class="meta-dot"></span>
             <span class="meta-item"><strong>1h</strong> por bloco</span>
           </div>
-          <span class="track-cta">Ver blocos <span aria-hidden="true">→</span></span>
+          <span class="track-cta">Ver blocos <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
         </button>
       </section>
 
       <section class="home-notes">
         <div class="note">
-          <span class="note-icon" aria-hidden="true">⏱</span>
+          <span class="note-icon" aria-hidden="true"><i class="fa-solid fa-stopwatch"></i></span>
           <div>
             <strong>1 hora por bloco</strong>
             <p>Ao iniciar um bloco, o cronômetro começa a contar. Você vê quanto levou ao concluir cada desafio.</p>
           </div>
         </div>
         <div class="note">
-          <span class="note-icon" aria-hidden="true">✓</span>
+          <span class="note-icon" aria-hidden="true"><i class="fa-solid fa-circle-check"></i></span>
           <div>
             <strong>Validação automática</strong>
             <p>Rode os testes e receba feedback imediato sobre a sua solução.</p>
           </div>
         </div>
         <div class="note">
-          <span class="note-icon" aria-hidden="true">◎</span>
+          <span class="note-icon" aria-hidden="true"><i class="fa-solid fa-layer-group"></i></span>
           <div>
             <strong>Blocos temáticos</strong>
             <p>Cada bloco traz um cenário, objetivos e desafios de dificuldade progressiva.</p>
@@ -113,7 +119,7 @@
     <main class="screen screen-blocks" id="screenBlocks" hidden>
       <div class="page-header">
         <button class="btn btn-ghost btn-back" id="btnBackHome" type="button">
-          <span aria-hidden="true">←</span> Voltar
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Voltar
         </button>
         <p class="eyebrow">Escolha um bloco</p>
         <h1 class="page-title" id="blocksTitle">Blocos de JavaScript</h1>
@@ -126,14 +132,17 @@
 
       <section class="ranking-panel" id="rankingPanel">
         <div class="ranking-header">
-          <div>
-            <p class="eyebrow">Ranking</p>
-            <h2 class="ranking-title" id="rankingTitle">Melhores tempos</h2>
-            <p class="ranking-lead">Ranking por bloco (melhor resultado por jogador). Conclua o bloco para registrar seu tempo.</p>
+          <div class="ranking-heading">
+            <span class="ranking-heading-icon" aria-hidden="true"><i class="fa-solid fa-trophy"></i></span>
+            <div>
+              <p class="eyebrow">Ranking</p>
+              <h2 class="ranking-title" id="rankingTitle">Melhores tempos</h2>
+              <p class="ranking-lead" id="rankingLead">Resultados dos competidores por bloco (melhor tentativa por jogador). Conclua o bloco para registrar seu tempo.</p>
+            </div>
           </div>
           <div class="ranking-controls">
             <label class="ranking-control">
-              <span>Bloco</span>
+              <span><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Bloco</span>
               <select id="rankingBlockSelect" class="select-input">
                 <option value="1">Bloco 1</option>
                 <option value="2">Bloco 2</option>
@@ -141,18 +150,38 @@
                 <option value="4">Bloco 4</option>
               </select>
             </label>
-            <button class="btn btn-ghost btn-small" id="btnRefreshRanking" type="button">Atualizar</button>
+            <button class="btn btn-ghost btn-small" id="btnRefreshRanking" type="button">
+              <i class="fa-solid fa-rotate" aria-hidden="true"></i> Atualizar
+            </button>
           </div>
         </div>
+
+        <div class="ranking-summary" id="rankingSummary">
+          <div class="ranking-summary-item">
+            <i class="fa-solid fa-users" aria-hidden="true"></i>
+            <span><strong id="rankingCompetitors">0</strong> competidores</span>
+          </div>
+          <div class="ranking-summary-item">
+            <i class="fa-solid fa-stopwatch" aria-hidden="true"></i>
+            <span>Melhor tempo: <strong id="rankingBestTime">--</strong></span>
+          </div>
+          <div class="ranking-summary-item">
+            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+            <span><strong id="rankingFinished">0</strong> blocos concluídos</span>
+          </div>
+        </div>
+
+        <div class="ranking-podium" id="rankingPodium" hidden></div>
+
         <div class="ranking-table-wrap">
           <table class="ranking-table">
             <thead>
               <tr>
-                <th>#</th>
-                <th>Jogador</th>
-                <th>Desafios</th>
-                <th>Tempo</th>
-                <th>Status</th>
+                <th><i class="fa-solid fa-hashtag" aria-hidden="true"></i> Pos.</th>
+                <th><i class="fa-solid fa-user" aria-hidden="true"></i> Jogador</th>
+                <th><i class="fa-solid fa-list-check" aria-hidden="true"></i> Desafios</th>
+                <th><i class="fa-solid fa-stopwatch" aria-hidden="true"></i> Tempo</th>
+                <th><i class="fa-solid fa-flag-checkered" aria-hidden="true"></i> Status</th>
               </tr>
             </thead>
             <tbody id="rankingBody">
@@ -169,7 +198,7 @@
       <aside class="sidebar">
         <div class="sidebar-header">
           <button class="btn btn-ghost btn-back btn-back-sidebar" id="btnBackBlocks" type="button">
-            <span aria-hidden="true">←</span> Blocos
+            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Blocos
           </button>
           <p class="sidebar-label" id="sidebarLangLabel">JavaScript</p>
           <h2 class="sidebar-title" id="sidebarTitle">Bloco 1</h2>
@@ -245,10 +274,10 @@
             </div>
             <div class="editor-actions">
               <button class="btn btn-primary" id="btnRun" type="button">
-                <span class="btn-icon" aria-hidden="true">▶</span> Rodar testes
+                <i class="fa-solid fa-play" aria-hidden="true"></i> Rodar testes
               </button>
               <button class="btn btn-secondary" id="btnNext" type="button" hidden>
-                Próximo desafio <span aria-hidden="true">→</span>
+                Próximo desafio <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
               </button>
               <span class="editor-status" id="editorStatus"></span>
             </div>
@@ -290,7 +319,7 @@
           </div>
         </div>
         <div class="finish-save" id="finishSaveBox">
-          <p class="finish-save-label">Registrar no ranking</p>
+          <p class="finish-save-label"><i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i> Registrar no ranking</p>
           <div class="finish-save-row">
             <input id="playerNameInput" class="text-input" type="text" maxlength="60" placeholder="Seu nome" />
             <button class="btn btn-primary" id="btnSaveResult" type="button">Salvar resultado</button>
@@ -298,9 +327,9 @@
           <p class="finish-save-note" id="saveResultNote">Informe seu nome para salvar seu tempo neste bloco.</p>
         </div>
         <div class="finish-actions">
-          <button class="btn btn-secondary" id="btnFinishReview" type="button">Rever desafios</button>
-          <button class="btn btn-secondary" id="btnFinishBlocks" type="button">Voltar aos blocos</button>
-          <button class="btn btn-ghost" id="btnFinishHome" type="button">Início</button>
+          <button class="btn btn-secondary" id="btnFinishReview" type="button"><i class="fa-solid fa-eye" aria-hidden="true"></i> Rever desafios</button>
+          <button class="btn btn-secondary" id="btnFinishBlocks" type="button"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Voltar aos blocos</button>
+          <button class="btn btn-ghost" id="btnFinishHome" type="button"><i class="fa-solid fa-house" aria-hidden="true"></i> Início</button>
         </div>
       </div>
     </main>

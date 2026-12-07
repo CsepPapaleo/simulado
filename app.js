@@ -665,9 +665,14 @@ const namePill = $('namePill');
 const namePillValue = $('namePillValue');
 const rankingPanel = $('rankingPanel');
 const rankingTitle = $('rankingTitle');
+const rankingLead = $('rankingLead');
 const rankingBlockSelect = $('rankingBlockSelect');
 const rankingBody = $('rankingBody');
 const rankingNote = $('rankingNote');
+const rankingCompetitors = $('rankingCompetitors');
+const rankingBestTime = $('rankingBestTime');
+const rankingFinished = $('rankingFinished');
+const rankingPodium = $('rankingPodium');
 const btnRefreshRanking = $('btnRefreshRanking');
 const playerNameInput = $('playerNameInput');
 const btnSaveResult = $('btnSaveResult');
@@ -1066,7 +1071,7 @@ function renderResults(results) {
   let html = '';
   for (const r of results) {
     const cls = r.pass ? 'pass' : 'fail';
-    const icon = r.pass ? '✓' : '✕';
+    const icon = r.pass ? '<i class="fa-solid fa-check"></i>' : '<i class="fa-solid fa-xmark"></i>';
     html += '<div class="result-item ' + cls + '">';
     html += '<span class="result-icon">' + icon + '</span>';
     html += '<div class="result-body">';
@@ -1121,7 +1126,7 @@ function renderBlocksScreen() {
     html += '    <div class="block-progress-bar"><div class="block-progress-fill" style="width:' + pct + '%"></div></div>';
     html += '    <span class="block-progress-text">' + solved + '/' + total + '</span>';
     html += '  </div>';
-    html += '  <span class="track-cta">' + (bs.started && !bs.finished ? 'Continuar bloco' : (bs.finished ? 'Rever bloco' : 'Iniciar bloco')) + ' <span aria-hidden="true">→</span></span>';
+    html += '  <span class="track-cta">' + (bs.started && !bs.finished ? 'Continuar bloco' : (bs.finished ? 'Rever bloco' : 'Iniciar bloco')) + ' <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>';
     html += '</button>';
   }
   blocksGrid.innerHTML = html;
@@ -1217,7 +1222,7 @@ function renderNav() {
     const active = c.id === bs.currentChallengeId ? ' active' : '';
     const solved = cs && cs.solved ? ' solved' : '';
     html += '<button class="nav-item' + active + solved + '" data-id="' + escapeHtml(c.id) + '" type="button">';
-    html += '<span class="nav-item-status">' + (cs && cs.solved ? '✓' : '') + '</span>';
+    html += '<span class="nav-item-status">' + (cs && cs.solved ? '<i class="fa-solid fa-circle-check" aria-hidden="true"></i>' : '') + '</span>';
     html += '<span class="nav-item-text">';
     html += '<span class="nav-item-id">' + escapeHtml(c.id) + '</span>';
     html += '<span class="nav-item-title">' + escapeHtml(c.title) + '</span>';
@@ -1302,7 +1307,7 @@ function syncSolvedUI() {
     solvedTime.hidden = false;
     solvedTimeValue.textContent = formatMsLong(cs.solvedAtMs || 0);
     btnNext.hidden = false;
-    btnNext.textContent = isLast ? 'Ver resultado do bloco →' : 'Próximo desafio →';
+    btnNext.innerHTML = (isLast ? 'Ver resultado do bloco' : 'Próximo desafio') + ' <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>';
   } else {
     challengeStatusTag.textContent = 'Pendente';
     challengeStatusTag.classList.remove('solved');
@@ -1701,16 +1706,75 @@ function compareRankingRows(a, b) {
   return ta - tb;
 }
 
+function playerInitials(name) {
+  const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+  if (!parts.length) return '?';
+  return (parts[0][0] + (parts.length > 1 ? parts[parts.length - 1][0] : '')).toUpperCase();
+}
+
+function rankingRankHtml(idx) {
+  if (idx === 0) return '<span class="rank-medal gold" title="1º lugar"><i class="fa-solid fa-trophy"></i></span>';
+  if (idx === 1) return '<span class="rank-medal silver" title="2º lugar"><i class="fa-solid fa-medal"></i></span>';
+  if (idx === 2) return '<span class="rank-medal bronze" title="3º lugar"><i class="fa-solid fa-medal"></i></span>';
+  return '<span class="rank-number">' + (idx + 1) + 'º</span>';
+}
+
+function rankingStatusHtml(completed) {
+  return completed
+    ? '<span class="rank-pill ok"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Concluído</span>'
+    : '<span class="rank-pill"><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i> Parcial</span>';
+}
+
+function resetRankingSummary() {
+  if (rankingCompetitors) rankingCompetitors.textContent = '0';
+  if (rankingBestTime) rankingBestTime.textContent = '--';
+  if (rankingFinished) rankingFinished.textContent = '0';
+  if (rankingPodium) { rankingPodium.hidden = true; rankingPodium.innerHTML = ''; }
+}
+
+function renderRankingPodium(items) {
+  if (!rankingPodium) return;
+  if (!items.length) { rankingPodium.hidden = true; rankingPodium.innerHTML = ''; return; }
+  rankingPodium.hidden = false;
+  rankingPodium.innerHTML = items.slice(0, 3).map((item, idx) => {
+    const place = idx + 1;
+    const icon = place === 1 ? 'fa-trophy' : 'fa-medal';
+    return '<article class="podium-card podium-' + place + '">'
+      + '<div class="podium-place"><i class="fa-solid ' + icon + '" aria-hidden="true"></i> ' + place + 'º lugar</div>'
+      + '<div class="podium-avatar" aria-hidden="true">' + escapeHtml(playerInitials(item.playerName)) + '</div>'
+      + '<div class="podium-name">' + escapeHtml(item.playerName) + '</div>'
+      + '<div class="podium-time"><i class="fa-solid fa-stopwatch" aria-hidden="true"></i> ' + escapeHtml(formatMsLong(item.timeMs)) + '</div>'
+      + '<div class="podium-detail">' + item.solved + '/' + item.total + ' desafios · ' + (item.completed ? 'Concluído' : 'Parcial') + '</div>'
+      + '</article>';
+  }).join('');
+}
+
+function renderRankingSummary(items) {
+  if (rankingCompetitors) rankingCompetitors.textContent = String(items.length);
+  if (rankingFinished) rankingFinished.textContent = String(items.filter((item) => item.completed).length);
+  const completed = items.filter((item) => item.completed).slice().sort((a, b) => a.timeMs - b.timeMs);
+  const best = completed[0] || items[0];
+  if (rankingBestTime) rankingBestTime.textContent = best ? formatMsLong(best.timeMs) : '--';
+  renderRankingPodium(items);
+}
+
 async function loadRanking() {
   if (!rankingBody) return;
   const lang = state.lang || 'javascript';
   const blockNum = Number(rankingBlockSelect ? rankingBlockSelect.value : 1) || 1;
-  rankingBody.innerHTML = '<tr><td colspan="5" class="ranking-empty">Carregando ranking...</td></tr>';
+  const track = TRACKS[lang];
+  if (rankingTitle) rankingTitle.textContent = 'Melhores tempos · Bloco ' + blockNum;
+  if (rankingLead) {
+    rankingLead.textContent = 'Competidores de ' + (track ? track.label : lang) + ' no Bloco ' + blockNum
+      + ' (melhor tentativa por jogador). Conclua o bloco para registrar seu tempo.';
+  }
+  rankingBody.innerHTML = '<tr><td colspan="5" class="ranking-empty"><i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Carregando ranking...</td></tr>';
+  resetRankingSummary();
   if (rankingNote) rankingNote.textContent = '';
 
   const db = getDb();
   if (!db) {
-    rankingBody.innerHTML = '<tr><td colspan="5" class="ranking-empty">Ranking indisponível: configure o Firebase em <code>firebase-config.js</code>.</td></tr>';
+    rankingBody.innerHTML = '<tr><td colspan="5" class="ranking-empty"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Ranking indisponível: configure o Firebase em <code>firebase-config.js</code>.</td></tr>';
     if (rankingNote) rankingNote.textContent = 'A plataforma funciona no GitHub Pages, mas o ranking precisa do Firestore configurado.';
     return;
   }
@@ -1734,7 +1798,7 @@ async function loadRanking() {
       });
     });
 
-    // Keep best result per player
+    // Keep the best result per player.
     rows.sort(compareRankingRows);
     const bestByPlayer = new Map();
     for (const r of rows) {
@@ -1742,27 +1806,28 @@ async function loadRanking() {
       if (!key) continue;
       if (!bestByPlayer.has(key)) bestByPlayer.set(key, r);
     }
-    const items = Array.from(bestByPlayer.values()).slice(0, 50);
+    const bestResults = Array.from(bestByPlayer.values());
+    const items = bestResults.slice(0, 50);
+    renderRankingSummary(bestResults);
 
     if (!items.length) {
-      rankingBody.innerHTML = '<tr><td colspan="5" class="ranking-empty">Nenhum resultado registrado para este bloco ainda.</td></tr>';
+      rankingBody.innerHTML = '<tr><td colspan="5" class="ranking-empty"><i class="fa-solid fa-inbox" aria-hidden="true"></i> Nenhum resultado registrado para este bloco ainda.</td></tr>';
       return;
     }
 
     rankingBody.innerHTML = items.map((item, idx) => {
-      const status = item.completed ? '<span class="rank-pill ok">Concluído</span>' : '<span class="rank-pill">Parcial</span>';
       const time = formatMsLong(item.timeMs);
       return '<tr>'
-        + '<td class="rank-pos">' + (idx + 1) + '</td>'
-        + '<td class="rank-name">' + escapeHtml(item.playerName) + '</td>'
-        + '<td>' + item.solved + '/' + item.total + '</td>'
-        + '<td class="rank-time">' + escapeHtml(time) + '</td>'
-        + '<td>' + status + '</td>'
+        + '<td class="rank-pos">' + rankingRankHtml(idx) + '</td>'
+        + '<td class="rank-name"><span class="rank-avatar" aria-hidden="true">' + escapeHtml(playerInitials(item.playerName)) + '</span>' + escapeHtml(item.playerName) + '</td>'
+        + '<td class="rank-solved"><i class="fa-solid fa-list-check" aria-hidden="true"></i> ' + item.solved + '/' + item.total + '</td>'
+        + '<td class="rank-time"><i class="fa-solid fa-stopwatch" aria-hidden="true"></i> ' + escapeHtml(time) + '</td>'
+        + '<td>' + rankingStatusHtml(item.completed) + '</td>'
         + '</tr>';
     }).join('');
   } catch (e) {
     console.error('[ranking] load error', e);
-    rankingBody.innerHTML = '<tr><td colspan="5" class="ranking-empty">Não foi possível carregar o ranking.</td></tr>';
+    rankingBody.innerHTML = '<tr><td colspan="5" class="ranking-empty"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Não foi possível carregar o ranking.</td></tr>';
     const msg = (e && e.message) ? e.message : String(e);
     if (rankingNote) rankingNote.textContent = 'Erro: ' + msg + ' (confira a config do Firebase, as regras do Firestore e a conexão).';
   }

@@ -12,6 +12,7 @@ Plataforma web de desafios de lógica (estilo Code Wars) com:
 - `index.html`, `styles.css`, `app.js` — frontend (GitHub Pages)
 - `firebase-config.js` — configuração do Firebase (Firestore)
 - `firestore.rules` — regras de segurança sugeridas para a coleção do ranking
+- `favicon.ico` — ícone da aba do navegador (16×16 e 32×32)
 
 ## Fluxo
 
@@ -69,7 +70,11 @@ Documentos salvos com:
 
 ## Ranking
 
-O ranking é exibido na tela de seleção de blocos. Ele é por bloco e linguagem.
+O ranking é exibido na tela de seleção de blocos. Ele é por bloco e linguagem e mostra:
+
+- resumo com número de competidores, melhor tempo e blocos concluídos;
+- pódio com os 3 primeiros colocados (trofés e medalhas);
+- tabela completa com posição, jogador, desafios resolvidos, tempo e status.
 
 Regra para "melhor resultado por jogador" no bloco:
 1. mais desafios resolvidos

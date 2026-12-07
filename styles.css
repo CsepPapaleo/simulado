@@ -1712,3 +1712,202 @@ h1, h2, h3, p {
   .name-pill { width: 100%; justify-content: space-between; }
   .finish-save-row { flex-direction: column; }
 }
+
+/* ============ FONT AWESOME / RANKING POLISH ============ */
+.timer-icon {
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+.timer-pill.running .timer-icon { color: var(--accent); }
+.timer-pill.warning .timer-icon { color: #B86A00; }
+.timer-pill.danger .timer-icon { color: var(--danger); }
+.progress-pill i { color: var(--accent); font-size: 13px; }
+.name-pill i { color: var(--ink-soft); font-size: 13px; }
+
+.ranking-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+}
+.ranking-heading-icon {
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: linear-gradient(145deg, #278869, #18634B);
+  box-shadow: 0 5px 14px rgba(31, 122, 92, 0.22);
+  font-size: 20px;
+}
+.ranking-summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.ranking-summary-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid var(--line-light);
+  border-radius: 8px;
+  background: #F8FAF9;
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+.ranking-summary-item i {
+  color: var(--accent);
+  font-size: 12px;
+}
+.ranking-summary-item strong {
+  color: var(--ink);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.ranking-podium {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.ranking-podium[hidden] { display: none; }
+.podium-card {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  padding: 15px 16px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: linear-gradient(180deg, #FFFFFF, #FBFCFA);
+  box-shadow: var(--shadow);
+}
+.podium-card::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--line);
+}
+.podium-1::after { background: linear-gradient(90deg, #D6AF3A, #F0D77A); }
+.podium-2::after { background: linear-gradient(90deg, #9AA8B2, #D5DEE3); }
+.podium-3::after { background: linear-gradient(90deg, #B97743, #E1B48B); }
+.podium-1 {
+  border-color: #EADCA9;
+  background: linear-gradient(180deg, #FFFDF4, #FFFFFF);
+}
+.podium-place {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-soft);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.podium-1 .podium-place { color: #9A7412; }
+.podium-2 .podium-place { color: #6E7D88; }
+.podium-3 .podium-place { color: #9A5B2C; }
+.podium-avatar {
+  width: 42px;
+  height: 42px;
+  margin: 11px 0 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--accent-pale);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+}
+.podium-1 .podium-avatar { background: #FCF4D9; color: #9A7412; }
+.podium-2 .podium-avatar { background: #EEF2F4; color: #6E7D88; }
+.podium-3 .podium-avatar { background: #F8EDE6; color: #9A5B2C; }
+.podium-name {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.podium-time {
+  margin-top: 4px;
+  color: var(--ink-muted);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.podium-time i { color: var(--ink-soft); margin-right: 3px; }
+.podium-detail {
+  margin-top: 4px;
+  color: var(--ink-soft);
+  font-size: 11px;
+}
+.ranking-table th i {
+  margin-right: 5px;
+  color: var(--ink-soft);
+  font-size: 10px;
+}
+.rank-medal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  font-size: 15px;
+}
+.rank-medal.gold { color: #C99A1A; }
+.rank-medal.silver { color: #8A9AA6; }
+.rank-medal.bronze { color: #B46E3C; }
+.rank-number {
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.rank-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 25px;
+  height: 25px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--accent-pale);
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 700;
+  vertical-align: middle;
+}
+.rank-solved i,
+.rank-time i {
+  margin-right: 4px;
+  color: var(--ink-soft);
+  font-size: 10px;
+}
+.rank-pill i {
+  margin-right: 4px;
+  font-size: 10px;
+}
+.ranking-empty i {
+  margin-right: 6px;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 800px) {
+  .ranking-podium { grid-template-columns: 1fr; }
+  .ranking-heading-icon { width: 40px; height: 40px; flex-basis: 40px; font-size: 17px; }
+}
+@media (max-width: 640px) {
+  .ranking-summary { flex-direction: column; align-items: stretch; }
+  .ranking-summary-item { justify-content: center; }
+}
