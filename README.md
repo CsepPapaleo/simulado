@@ -9,10 +9,26 @@ Plataforma web de desafios de lógica (estilo Code Wars) com:
 
 ## Estrutura
 
-- `index.html`, `styles.css`, `app.js` — frontend (GitHub Pages)
-- `firebase-config.js` — configuração do Firebase (Firestore)
-- `firestore.rules` — regras de segurança sugeridas para a coleção do ranking
-- `favicon.ico` — ícone da aba do navegador (16×16 e 32×32)
+```text
+.
+├── index.html                  # única página da aplicação
+├── assets/
+│   ├── css/
+│   │   └── styles.css          # estilos da aplicação
+│   ├── js/
+│   │   ├── app.js              # lógica dos desafios, blocos, timer e ranking
+│   │   └── firebase-config.js  # credenciais do Firebase (edite aqui)
+│   └── img/
+│       ├── favicon.ico         # ícone multirresolução (16 a 256 px)
+│       └── favicon.png         # ícone original 512×512
+├── config/
+│   └── firestore.rules         # regras de segurança sugeridas do Firestore
+├── README.md
+└── .gitignore
+```
+
+Os caminhos no `index.html` são relativos, então a aplicação funciona tanto
+localmente quanto no GitHub Pages (em `/nome-do-repositorio/`).
 
 ## Fluxo
 
@@ -33,7 +49,7 @@ Plataforma web de desafios de lógica (estilo Code Wars) com:
 
 ### 2. Configurar o front
 
-Edite `firebase-config.js` com os dados do seu app Web:
+Edite `assets/js/firebase-config.js` com os dados do seu app Web:
 
 ```js
 window.FIREBASE_CONFIG = {
@@ -48,7 +64,17 @@ window.FIREBASE_CONFIG = {
 
 ### 3. Regras do Firestore
 
-No Firebase Console, abra **Firestore Database > Rules** e cole o conteúdo de `firestore.rules`.
+No Firebase Console, abra **Firestore Database > Rules** e cole o conteúdo de `config/firestore.rules`.
+
+Se usar o Firebase CLI, aponte a regra no `firebase.json` para `config/firestore.rules`:
+
+```json
+{
+  "firestore": {
+    "rules": "config/firestore.rules"
+  }
+}
+```
 
  coleção usada: `block_results`
 
@@ -85,6 +111,7 @@ Regra para "melhor resultado por jogador" no bloco:
 ## Observações
 
 - O Firebase SDK é carregado via CDN no `index.html`.
+- O `assets/img/favicon.ico` é multirresolução (16, 32, 48, 64, 128 e 256 px), gerado a partir de `assets/img/favicon.png`.
 - A validação JavaScript roda localmente no navegador.
 - A validação Python usa **Pyodide** via CDN (precisa de internet na primeira execução).
 - Para uma competição real/anti-trapaça, o ideal é validar as soluções em backend/sandbox. As regras do Firestore ajudam a evitar gravações inválidas, mas não impedem envio humano de tempos falsos.
