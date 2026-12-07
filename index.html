@@ -1,0 +1,328 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Code Arena - Simulado de Lógica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- Top bar -->
+    <header class="topbar">
+      <div class="brand" id="brandHome" role="button" tabindex="0" title="Voltar ao início">
+        <div class="brand-mark" aria-hidden="true">
+          <span>&lt;/&gt;</span>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Code Arena</span>
+          <span class="brand-sub">Simulado de lógica</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="name-pill" id="namePill" type="button" title="Definir seu nome para o ranking">
+          <span class="name-pill-label">Jogador</span>
+          <span class="name-pill-value" id="namePillValue">Definir nome</span>
+        </button>
+        <div class="timer-pill" id="timerPill" aria-live="polite">
+          <span class="timer-label" id="timerLabel">Tempo do bloco</span>
+          <span class="timer-value" id="timerValue">60:00</span>
+        </div>
+        <div class="progress-pill" id="progressPill">
+          <span id="progressText">0/0 concluídos</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- HOME / LANGUAGE SELECTION -->
+    <main class="screen screen-home" id="screenHome">
+      <section class="hero">
+        <p class="eyebrow">Treino prático para competidores</p>
+        <h1>Resolva desafios de lógica.<br><span class="accent">Um bloco por vez.</span></h1>
+        <p class="hero-lead">
+          Escolha a linguagem, selecione um bloco temático e resolva os desafios com um cronômetro de 1 hora por bloco.
+          Cada solução é validada automaticamente com testes.
+        </p>
+      </section>
+
+      <section class="track-grid">
+        <button class="track-card" id="chooseJs" data-lang="javascript">
+          <div class="track-card-top">
+            <div class="track-icon track-icon-js">JS</div>
+            <span class="track-badge">Disponível</span>
+          </div>
+          <h2>JavaScript</h2>
+          <p>Manipulação de strings, arrays, objetos e lógica aplicada a cenários de almoxarifado e logística.</p>
+          <div class="track-meta">
+            <span class="meta-item"><strong>4</strong> blocos</span>
+            <span class="meta-dot"></span>
+            <span class="meta-item"><strong>12</strong> desafios</span>
+            <span class="meta-dot"></span>
+            <span class="meta-item"><strong>1h</strong> por bloco</span>
+          </div>
+          <span class="track-cta">Ver blocos <span aria-hidden="true">→</span></span>
+        </button>
+
+        <button class="track-card" id="choosePy" data-lang="python">
+          <div class="track-card-top">
+            <div class="track-icon track-icon-py">Py</div>
+            <span class="track-badge">Disponível</span>
+          </div>
+          <h2>Python</h2>
+          <p>Os mesmos cenários de lógica, com a sintaxe e os recursos da linguagem Python.</p>
+          <div class="track-meta">
+            <span class="meta-item"><strong>4</strong> blocos</span>
+            <span class="meta-dot"></span>
+            <span class="meta-item"><strong>12</strong> desafios</span>
+            <span class="meta-dot"></span>
+            <span class="meta-item"><strong>1h</strong> por bloco</span>
+          </div>
+          <span class="track-cta">Ver blocos <span aria-hidden="true">→</span></span>
+        </button>
+      </section>
+
+      <section class="home-notes">
+        <div class="note">
+          <span class="note-icon" aria-hidden="true">⏱</span>
+          <div>
+            <strong>1 hora por bloco</strong>
+            <p>Ao iniciar um bloco, o cronômetro começa a contar. Você vê quanto levou ao concluir cada desafio.</p>
+          </div>
+        </div>
+        <div class="note">
+          <span class="note-icon" aria-hidden="true">✓</span>
+          <div>
+            <strong>Validação automática</strong>
+            <p>Rode os testes e receba feedback imediato sobre a sua solução.</p>
+          </div>
+        </div>
+        <div class="note">
+          <span class="note-icon" aria-hidden="true">◎</span>
+          <div>
+            <strong>Blocos temáticos</strong>
+            <p>Cada bloco traz um cenário, objetivos e desafios de dificuldade progressiva.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- BLOCK SELECTION -->
+    <main class="screen screen-blocks" id="screenBlocks" hidden>
+      <div class="page-header">
+        <button class="btn btn-ghost btn-back" id="btnBackHome" type="button">
+          <span aria-hidden="true">←</span> Voltar
+        </button>
+        <p class="eyebrow">Escolha um bloco</p>
+        <h1 class="page-title" id="blocksTitle">Blocos de JavaScript</h1>
+        <p class="page-lead" id="blocksLead">Selecione um bloco para iniciar. Cada bloco tem 3 desafios e um cronômetro de 1 hora. O tempo começa quando você iniciar o bloco.</p>
+      </div>
+
+      <div class="blocks-grid" id="blocksGrid">
+        <!-- rendered by JS -->
+      </div>
+
+      <section class="ranking-panel" id="rankingPanel">
+        <div class="ranking-header">
+          <div>
+            <p class="eyebrow">Ranking</p>
+            <h2 class="ranking-title" id="rankingTitle">Melhores tempos</h2>
+            <p class="ranking-lead">Ranking por bloco (melhor resultado por jogador). Conclua o bloco para registrar seu tempo.</p>
+          </div>
+          <div class="ranking-controls">
+            <label class="ranking-control">
+              <span>Bloco</span>
+              <select id="rankingBlockSelect" class="select-input">
+                <option value="1">Bloco 1</option>
+                <option value="2">Bloco 2</option>
+                <option value="3">Bloco 3</option>
+                <option value="4">Bloco 4</option>
+              </select>
+            </label>
+            <button class="btn btn-ghost btn-small" id="btnRefreshRanking" type="button">Atualizar</button>
+          </div>
+        </div>
+        <div class="ranking-table-wrap">
+          <table class="ranking-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Jogador</th>
+                <th>Desafios</th>
+                <th>Tempo</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="rankingBody">
+              <tr><td colspan="5" class="ranking-empty">Selecione um bloco para ver o ranking.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="ranking-note" id="rankingNote"></p>
+      </section>
+    </main>
+
+    <!-- CHALLENGE WORKSPACE -->
+    <main class="screen screen-workspace" id="screenWorkspace" hidden>
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <button class="btn btn-ghost btn-back btn-back-sidebar" id="btnBackBlocks" type="button">
+            <span aria-hidden="true">←</span> Blocos
+          </button>
+          <p class="sidebar-label" id="sidebarLangLabel">JavaScript</p>
+          <h2 class="sidebar-title" id="sidebarTitle">Bloco 1</h2>
+          <p class="sidebar-block-name" id="sidebarBlockName"></p>
+          <div class="sidebar-progress">
+            <div class="sidebar-progress-bar"><div class="sidebar-progress-fill" id="sidebarProgressFill"></div></div>
+            <span class="sidebar-progress-text" id="sidebarProgressText">0 de 3</span>
+          </div>
+        </div>
+        <nav class="challenge-nav" id="challengeNav" aria-label="Lista de desafios">
+          <!-- rendered by JS -->
+        </nav>
+      </aside>
+
+      <section class="workspace">
+        <div class="challenge-header">
+          <div class="challenge-header-left">
+            <p class="challenge-breadcrumb" id="challengeBreadcrumb">Bloco 1 · Desafio 1.1</p>
+            <h1 class="challenge-title" id="challengeTitle">Crachá de Acesso</h1>
+            <div class="challenge-tags">
+              <span class="tag" id="challengeTimeTag">10 min</span>
+              <span class="tag tag-status" id="challengeStatusTag">Pendente</span>
+            </div>
+          </div>
+          <div class="challenge-header-right">
+            <div class="solved-time" id="solvedTime" hidden>
+              <span class="solved-time-label">Concluído em</span>
+              <span class="solved-time-value" id="solvedTimeValue">--:--</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="block-context-banner" id="blockContextBanner">
+          <div class="block-context-item">
+            <span class="block-context-label">Cenário</span>
+            <p class="block-context-text" id="blockScenario"></p>
+          </div>
+          <div class="block-context-item block-context-item-focus">
+            <span class="block-context-label">Foco</span>
+            <p class="block-context-text" id="blockFocus"></p>
+          </div>
+        </div>
+
+        <div class="challenge-body">
+          <div class="panel panel-problem">
+            <div class="panel-header">
+              <span class="panel-title">Problema</span>
+            </div>
+            <div class="panel-content">
+              <p class="challenge-context" id="challengeContext"></p>
+              <p class="challenge-description" id="challengeDescription"></p>
+              <div class="challenge-example" id="challengeExampleWrap">
+                <p class="example-label">Exemplo de uso</p>
+                <pre class="example-code"><code id="challengeExample"></code></pre>
+              </div>
+              <div class="challenge-function-hint">
+                <p class="example-label">Função esperada</p>
+                <pre class="example-code"><code id="challengeSignature"></code></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel panel-editor">
+            <div class="panel-header">
+              <span class="panel-title">Sua solução</span>
+              <div class="panel-header-actions">
+                <button class="btn btn-ghost btn-small" id="btnReset" type="button" title="Restaurar código inicial">Restaurar</button>
+              </div>
+            </div>
+            <div class="editor-wrap">
+              <div class="editor-gutter" id="editorGutter" aria-hidden="true"><span>1</span></div>
+              <textarea class="editor" id="editor" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="# Escreva sua solução aqui"></textarea>
+            </div>
+            <div class="editor-actions">
+              <button class="btn btn-primary" id="btnRun" type="button">
+                <span class="btn-icon" aria-hidden="true">▶</span> Rodar testes
+              </button>
+              <button class="btn btn-secondary" id="btnNext" type="button" hidden>
+                Próximo desafio <span aria-hidden="true">→</span>
+              </button>
+              <span class="editor-status" id="editorStatus"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel panel-results">
+          <div class="panel-header">
+            <span class="panel-title">Resultados dos testes</span>
+            <span class="results-summary" id="resultsSummary">Execute sua solução para ver os resultados.</span>
+          </div>
+          <div class="results-list" id="resultsList">
+            <div class="results-empty">
+              <p>Nenhum teste executado ainda.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FINISH SCREEN -->
+    <main class="screen screen-finish" id="screenFinish" hidden>
+      <div class="finish-card">
+        <p class="eyebrow" id="finishEyebrow">Bloco concluído</p>
+        <h1 id="finishTitle">Parabéns!</h1>
+        <p class="finish-lead" id="finishLead">Você concluiu todos os desafios.</p>
+        <div class="finish-stats">
+          <div class="finish-stat">
+            <span class="finish-stat-value" id="finishSolved">0</span>
+            <span class="finish-stat-label">Desafios resolvidos</span>
+          </div>
+          <div class="finish-stat">
+            <span class="finish-stat-value" id="finishTime">--:--</span>
+            <span class="finish-stat-label">Tempo total</span>
+          </div>
+          <div class="finish-stat">
+            <span class="finish-stat-value" id="finishRemaining">--:--</span>
+            <span class="finish-stat-label">Tempo restante</span>
+          </div>
+        </div>
+        <div class="finish-save" id="finishSaveBox">
+          <p class="finish-save-label">Registrar no ranking</p>
+          <div class="finish-save-row">
+            <input id="playerNameInput" class="text-input" type="text" maxlength="60" placeholder="Seu nome" />
+            <button class="btn btn-primary" id="btnSaveResult" type="button">Salvar resultado</button>
+          </div>
+          <p class="finish-save-note" id="saveResultNote">Informe seu nome para salvar seu tempo neste bloco.</p>
+        </div>
+        <div class="finish-actions">
+          <button class="btn btn-secondary" id="btnFinishReview" type="button">Rever desafios</button>
+          <button class="btn btn-secondary" id="btnFinishBlocks" type="button">Voltar aos blocos</button>
+          <button class="btn btn-ghost" id="btnFinishHome" type="button">Início</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-overlay" id="modalOverlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h2 class="modal-title" id="modalTitle">Iniciar bloco?</h2>
+      <p class="modal-body" id="modalBody"></p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="modalCancel" type="button">Cancelar</button>
+        <button class="btn btn-primary" id="modalConfirm" type="button">Começar agora</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Firebase (Firestore) - ranking -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+﻿rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Ranking results (public read, validated create)
+    match /block_results/{docId} {
+      allow read: if true;
+      allow create: if isValidResult();
+      // No updates/deletes from client (prevents tampering)
+      allow update, delete: if false;
+    }
+
+    function isValidResult() {
+      let d = request.resource.data;
+      return d.keys().hasOnly([
+          'playerName', 'lang', 'blockNum', 'solved', 'total', 'timeMs', 'completed', 'createdAt'
+        ])
+        && d.playerName is string
+        && d.playerName.size() >= 2
+        && d.playerName.size() <= 60
+        && (d.lang == 'javascript' || d.lang == 'python')
+        && d.blockNum is int
+        && d.blockNum >= 1
+        && d.blockNum <= 20
+        && d.solved is int
+        && d.solved >= 0
+        && d.solved <= 50
+        && d.total is int
+        && d.total >= 1
+        && d.total <= 50
+        && d.solved <= d.total
+        && d.timeMs is int
+        && d.timeMs >= 0
+        && d.timeMs <= 3600000
+        && d.completed is bool
+        && d.createdAt == request.time;
+    }
+  }
+}
