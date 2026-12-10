@@ -26,11 +26,6 @@
         </div>
       </div>
       <div class="topbar-right">
-        <button class="name-pill" id="namePill" type="button" title="Definir seu nome para o ranking">
-          <i class="fa-solid fa-user" aria-hidden="true"></i>
-          <span class="name-pill-label">Jogador</span>
-          <span class="name-pill-value" id="namePillValue">Definir nome</span>
-        </button>
         <div class="timer-pill" id="timerPill" aria-live="polite">
           <i class="fa-solid fa-stopwatch timer-icon" aria-hidden="true"></i>
           <span class="timer-label" id="timerLabel">Tempo do bloco</span>
@@ -49,8 +44,8 @@
         <p class="eyebrow">Treino prático para competidores</p>
         <h1>Resolva desafios de lógica.<br><span class="accent">Um bloco por vez.</span></h1>
         <p class="hero-lead">
-          Escolha a linguagem, selecione um bloco temático e resolva os desafios com um cronômetro de 1 hora por bloco.
-          Cada solução é validada automaticamente com testes.
+          Escolha entre as trilhas de código e a trilha de prototipagem no Figma. Selecione um bloco temático,
+          cumpra o desafio dentro do tempo e compartilhe sua entrega com a turma.
         </p>
       </section>
 
@@ -88,14 +83,31 @@
           </div>
           <span class="track-cta">Ver blocos <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
         </button>
+
+        <button class="track-card track-card-figma" id="chooseFigma" data-lang="figma">
+          <div class="track-card-top">
+            <div class="track-icon track-icon-figma"><i class="fa-brands fa-figma" aria-hidden="true"></i></div>
+            <span class="track-badge track-badge-figma">Novo</span>
+          </div>
+          <h2>Figma</h2>
+          <p>Prototipagem de telas para o Centro de Distribuição LogiFlow: portaria, estoque, cotação e expedição.</p>
+          <div class="track-meta">
+            <span class="meta-item"><strong>4</strong> blocos</span>
+            <span class="meta-dot"></span>
+            <span class="meta-item"><strong>4</strong> briefings</span>
+            <span class="meta-dot"></span>
+            <span class="meta-item"><strong>60 min</strong> por bloco</span>
+          </div>
+          <span class="track-cta">Ver briefings <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+        </button>
       </section>
 
       <section class="home-notes">
         <div class="note">
           <span class="note-icon" aria-hidden="true"><i class="fa-solid fa-stopwatch"></i></span>
           <div>
-            <strong>1 hora por bloco</strong>
-            <p>Ao iniciar um bloco, o cronômetro começa a contar. Você vê quanto levou ao concluir cada desafio.</p>
+            <strong>60 minutos por bloco</strong>
+            <p>Cada bloco de JavaScript, Python ou Figma tem 60 minutos para resolver o desafio ou concluir o briefing e a prototipagem.</p>
           </div>
         </div>
         <div class="note">
@@ -108,8 +120,8 @@
         <div class="note">
           <span class="note-icon" aria-hidden="true"><i class="fa-solid fa-layer-group"></i></span>
           <div>
-            <strong>Blocos temáticos</strong>
-            <p>Cada bloco traz um cenário, objetivos e desafios de dificuldade progressiva.</p>
+            <strong>Entrega e validação no Figma</strong>
+            <p>Envie o link do protótipo e receba votos de validação dos colegas. Os votos não contam para o ranking.</p>
           </div>
         </div>
       </section>
@@ -191,15 +203,63 @@
         </div>
         <p class="ranking-note" id="rankingNote"></p>
       </section>
+
+      <section class="figma-panel" id="figmaPanel" hidden>
+        <div class="figma-header">
+          <div class="figma-heading">
+            <span class="figma-heading-icon" aria-hidden="true"><i class="fa-brands fa-figma"></i></span>
+            <div>
+              <p class="eyebrow">Galeria de entregas</p>
+              <h2 class="figma-title" id="figmaTitle">Links do Figma</h2>
+              <p class="figma-lead" id="figmaLead">Envie o link do seu protótipo e valide as entregas dos colegas. Os votos são apenas de validação e não entram no ranking.</p>
+            </div>
+          </div>
+          <div class="figma-controls">
+            <label class="figma-control">
+              <span><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Bloco</span>
+              <select id="figmaBlockSelect" class="select-input">
+                <option value="1">Bloco 1</option>
+                <option value="2">Bloco 2</option>
+                <option value="3">Bloco 3</option>
+                <option value="4">Bloco 4</option>
+              </select>
+            </label>
+            <button class="btn btn-ghost btn-small" id="btnRefreshFigma" type="button">
+              <i class="fa-solid fa-rotate" aria-hidden="true"></i> Atualizar
+            </button>
+          </div>
+        </div>
+
+        <form class="figma-submit" id="figmaSubmitForm" novalidate>
+          <p class="figma-submit-title"><i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i> Enviar ou atualizar meu link</p>
+          <div class="figma-submit-row">
+            <input id="figmaPlayerName" class="text-input" type="text" maxlength="60" placeholder="Seu nome" autocomplete="name" />
+            <input id="figmaLinkInput" class="text-input" type="url" placeholder="https://www.figma.com/design/..." autocomplete="off" spellcheck="false" />
+            <button class="btn btn-primary" type="submit"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Salvar link</button>
+          </div>
+          <p class="figma-submit-note" id="figmaSubmitNote"></p>
+          <p class="figma-submit-hint">Use o mesmo nome para atualizar seu link. Um envio por pessoa por bloco.</p>
+        </form>
+
+        <div class="figma-list" id="figmaList">
+          <div class="figma-empty"><i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Carregando entregas...</div>
+        </div>
+        <p class="figma-note" id="figmaNote"></p>
+      </section>
     </main>
 
     <!-- CHALLENGE WORKSPACE -->
     <main class="screen screen-workspace" id="screenWorkspace" hidden>
       <aside class="sidebar">
         <div class="sidebar-header">
-          <button class="btn btn-ghost btn-back btn-back-sidebar" id="btnBackBlocks" type="button">
-            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Blocos
-          </button>
+          <div class="sidebar-header-top">
+            <button class="btn btn-ghost btn-back btn-back-sidebar" id="btnBackBlocks" type="button">
+              <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Blocos
+            </button>
+            <button class="btn btn-ghost btn-small btn-reset-block" id="btnResetBlock" type="button" title="Desistir e resetar este bloco">
+              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Resetar bloco
+            </button>
+          </div>
           <p class="sidebar-label" id="sidebarLangLabel">JavaScript</p>
           <h2 class="sidebar-title" id="sidebarTitle">Bloco 1</h2>
           <p class="sidebar-block-name" id="sidebarBlockName"></p>
@@ -214,84 +274,170 @@
       </aside>
 
       <section class="workspace">
-        <div class="challenge-header">
-          <div class="challenge-header-left">
-            <p class="challenge-breadcrumb" id="challengeBreadcrumb">Bloco 1 · Desafio 1.1</p>
-            <h1 class="challenge-title" id="challengeTitle">Crachá de Acesso</h1>
-            <div class="challenge-tags">
-              <span class="tag" id="challengeTimeTag">10 min</span>
-              <span class="tag tag-status" id="challengeStatusTag">Pendente</span>
+        <div id="codeWorkspace">
+          <div class="challenge-header">
+            <div class="challenge-header-left">
+              <p class="challenge-breadcrumb" id="challengeBreadcrumb">Bloco 1 · Desafio 1.1</p>
+              <h1 class="challenge-title" id="challengeTitle">Crachá de Acesso</h1>
+              <div class="challenge-tags">
+                <span class="tag" id="challengeTimeTag">10 min</span>
+                <span class="tag tag-status" id="challengeStatusTag">Pendente</span>
+              </div>
+            </div>
+            <div class="challenge-header-right">
+              <div class="solved-time" id="solvedTime" hidden>
+                <span class="solved-time-label">Concluído em</span>
+                <span class="solved-time-value" id="solvedTimeValue">--:--</span>
+              </div>
             </div>
           </div>
-          <div class="challenge-header-right">
-            <div class="solved-time" id="solvedTime" hidden>
-              <span class="solved-time-label">Concluído em</span>
-              <span class="solved-time-value" id="solvedTimeValue">--:--</span>
+
+          <div class="block-context-banner" id="blockContextBanner">
+            <div class="block-context-item">
+              <span class="block-context-label">Cenário</span>
+              <p class="block-context-text" id="blockScenario"></p>
+            </div>
+            <div class="block-context-item block-context-item-focus">
+              <span class="block-context-label">Foco</span>
+              <p class="block-context-text" id="blockFocus"></p>
             </div>
           </div>
-        </div>
+          <div class="challenge-body">
+            <div class="panel panel-problem">
+              <div class="panel-header">
+                <span class="panel-title">Problema</span>
+              </div>
+              <div class="panel-content">
+                <p class="challenge-context" id="challengeContext"></p>
+                <p class="challenge-description" id="challengeDescription"></p>
+                <div class="challenge-example" id="challengeExampleWrap">
+                  <p class="example-label">Exemplo de uso</p>
+                  <pre class="example-code"><code id="challengeExample"></code></pre>
+                </div>
+                <div class="challenge-function-hint">
+                  <p class="example-label">Função esperada</p>
+                  <pre class="example-code"><code id="challengeSignature"></code></pre>
+                </div>
+              </div>
+            </div>
 
-        <div class="block-context-banner" id="blockContextBanner">
-          <div class="block-context-item">
-            <span class="block-context-label">Cenário</span>
-            <p class="block-context-text" id="blockScenario"></p>
+            <div class="panel panel-editor">
+              <div class="panel-header">
+                <span class="panel-title">Sua solução</span>
+                <div class="panel-header-actions">
+                  <button class="btn btn-ghost btn-small" id="btnReset" type="button" title="Restaurar código inicial">Restaurar</button>
+                </div>
+              </div>
+              <div class="editor-wrap">
+                <div class="editor-gutter" id="editorGutter" aria-hidden="true"><span>1</span></div>
+                <textarea class="editor" id="editor" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="# Escreva sua solução aqui"></textarea>
+              </div>
+              <div class="editor-actions">
+                <button class="btn btn-primary" id="btnRun" type="button">
+                  <i class="fa-solid fa-play" aria-hidden="true"></i> Rodar testes
+                </button>
+                <button class="btn btn-secondary" id="btnNext" type="button" hidden>
+                  Próximo desafio <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </button>
+                <span class="editor-status" id="editorStatus"></span>
+              </div>
+            </div>
           </div>
-          <div class="block-context-item block-context-item-focus">
-            <span class="block-context-label">Foco</span>
-            <p class="block-context-text" id="blockFocus"></p>
-          </div>
-        </div>
 
-        <div class="challenge-body">
-          <div class="panel panel-problem">
+          <div class="panel panel-results">
             <div class="panel-header">
-              <span class="panel-title">Problema</span>
+              <span class="panel-title">Resultados dos testes</span>
+              <span class="results-summary" id="resultsSummary">Execute sua solução para ver os resultados.</span>
             </div>
-            <div class="panel-content">
-              <p class="challenge-context" id="challengeContext"></p>
-              <p class="challenge-description" id="challengeDescription"></p>
-              <div class="challenge-example" id="challengeExampleWrap">
-                <p class="example-label">Exemplo de uso</p>
-                <pre class="example-code"><code id="challengeExample"></code></pre>
+            <div class="results-list" id="resultsList">
+              <div class="results-empty">
+                <p>Nenhum teste executado ainda.</p>
               </div>
-              <div class="challenge-function-hint">
-                <p class="example-label">Função esperada</p>
-                <pre class="example-code"><code id="challengeSignature"></code></pre>
-              </div>
-            </div>
-          </div>
-
-          <div class="panel panel-editor">
-            <div class="panel-header">
-              <span class="panel-title">Sua solução</span>
-              <div class="panel-header-actions">
-                <button class="btn btn-ghost btn-small" id="btnReset" type="button" title="Restaurar código inicial">Restaurar</button>
-              </div>
-            </div>
-            <div class="editor-wrap">
-              <div class="editor-gutter" id="editorGutter" aria-hidden="true"><span>1</span></div>
-              <textarea class="editor" id="editor" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="# Escreva sua solução aqui"></textarea>
-            </div>
-            <div class="editor-actions">
-              <button class="btn btn-primary" id="btnRun" type="button">
-                <i class="fa-solid fa-play" aria-hidden="true"></i> Rodar testes
-              </button>
-              <button class="btn btn-secondary" id="btnNext" type="button" hidden>
-                Próximo desafio <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-              </button>
-              <span class="editor-status" id="editorStatus"></span>
             </div>
           </div>
         </div>
 
-        <div class="panel panel-results">
-          <div class="panel-header">
-            <span class="panel-title">Resultados dos testes</span>
-            <span class="results-summary" id="resultsSummary">Execute sua solução para ver os resultados.</span>
+        <div id="designWorkspace" class="design-workspace" hidden>
+          <div class="design-header">
+            <div class="design-header-left">
+              <p class="challenge-breadcrumb" id="designBreadcrumb">Figma · Bloco 1</p>
+              <h1 class="challenge-title" id="designTitle">A Portaria do CD</h1>
+              <p class="design-subtitle" id="designSubtitle">Tela de Validação de Acesso</p>
+              <div class="challenge-tags">
+                <span class="tag" id="designLevelTag">Baixo</span>
+                <span class="tag" id="designTimeTag">60 min</span>
+                <span class="tag tag-status" id="designStatusTag">Pendente</span>
+              </div>
+            </div>
+            <div class="challenge-header-right">
+              <div class="solved-time" id="designSubmittedTime" hidden>
+                <span class="solved-time-label">Entrega registrada em</span>
+                <span class="solved-time-value" id="designSubmittedTimeValue">--:--</span>
+              </div>
+            </div>
           </div>
-          <div class="results-list" id="resultsList">
-            <div class="results-empty">
-              <p>Nenhum teste executado ainda.</p>
+
+          <div class="block-context-banner design-context-banner">
+            <div class="block-context-item">
+              <span class="block-context-label">Cenário</span>
+              <p class="block-context-text" id="designScenario"></p>
+            </div>
+            <div class="block-context-item block-context-item-focus">
+              <span class="block-context-label">Frame sugerido</span>
+              <p class="block-context-text" id="designFrame"></p>
+            </div>
+          </div>
+
+          <div class="design-layout">
+            <div class="panel panel-problem design-brief-panel">
+              <div class="panel-header">
+                <span class="panel-title"><i class="fa-solid fa-compass-drafting" aria-hidden="true"></i> Briefing do desafio</span>
+              </div>
+              <div class="panel-content">
+                <p class="design-challenge" id="designChallenge"></p>
+
+                <div class="design-section">
+                  <p class="example-label">Entregáveis obrigatórios</p>
+                  <ul class="design-checklist" id="designDeliverables"></ul>
+                </div>
+
+                <div class="design-section">
+                  <p class="example-label">Restrições e controles de complexidade</p>
+                  <ul class="design-checklist design-checklist-constraints" id="designConstraints"></ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel panel-editor design-submit-panel">
+              <div class="panel-header">
+                <span class="panel-title"><i class="fa-brands fa-figma" aria-hidden="true"></i> Entrega no Figma</span>
+                <span class="design-delivery-status" id="designDeliveryStatus">Ainda não enviada</span>
+              </div>
+              <div class="panel-content">
+                <p class="design-submit-lead">Cole o link do arquivo/protótipo do Figma. O link ficará visível na galeria do bloco e poderá receber votos de validação dos colegas (sem impacto no ranking).</p>
+
+                <form class="design-submit-form" id="designSubmitForm" novalidate>
+                  <label class="field-label" for="designPlayerName">Seu nome</label>
+                  <input id="designPlayerName" class="text-input" type="text" maxlength="60" placeholder="Seu nome" autocomplete="name" />
+
+                  <label class="field-label" for="designLinkInput">Link do Figma</label>
+                  <input id="designLinkInput" class="text-input" type="url" placeholder="https://www.figma.com/design/..." autocomplete="off" spellcheck="false" />
+
+                  <div class="design-submit-actions">
+                    <button class="btn btn-primary" type="submit"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Salvar link</button>
+                    <button class="btn btn-ghost" id="btnDesignGallery" type="button"><i class="fa-solid fa-images" aria-hidden="true"></i> Ver galeria</button>
+                    <button class="btn btn-secondary" id="btnDesignFinish" type="button"><i class="fa-solid fa-flag-checkered" aria-hidden="true"></i> Finalizar bloco</button>
+                  </div>
+                  <p class="figma-submit-note" id="designSubmitNote"></p>
+                </form>
+
+                <div class="design-current-link" id="designCurrentLink" hidden></div>
+
+                <div class="design-vote-info">
+                  <p class="design-vote-title"><i class="fa-solid fa-thumbs-up" aria-hidden="true"></i> Validação por colegas</p>
+                  <p>Cada pessoa pode votar uma vez por entrega neste navegador. Os votos servem só como validação visual e não contam para o ranking.</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -307,7 +453,7 @@
         <div class="finish-stats">
           <div class="finish-stat">
             <span class="finish-stat-value" id="finishSolved">0</span>
-            <span class="finish-stat-label">Desafios resolvidos</span>
+            <span class="finish-stat-label" id="finishSolvedLabel">Desafios resolvidos</span>
           </div>
           <div class="finish-stat">
             <span class="finish-stat-value" id="finishTime">--:--</span>
@@ -339,8 +485,14 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <h2 class="modal-title" id="modalTitle">Iniciar bloco?</h2>
       <p class="modal-body" id="modalBody"></p>
+      <div class="modal-field" id="modalNameField" hidden>
+        <label class="field-label" for="modalPlayerName">Nome do competidor</label>
+        <input id="modalPlayerName" class="text-input" type="text" maxlength="60" placeholder="Digite seu nome" autocomplete="name" />
+        <p class="modal-field-note" id="modalNameNote">O nome será usado no ranking e na galeria deste bloco.</p>
+      </div>
       <div class="modal-actions">
         <button class="btn btn-ghost" id="modalCancel" type="button">Cancelar</button>
+        <button class="btn btn-danger" id="modalReset" type="button" hidden>Desistir e resetar</button>
         <button class="btn btn-primary" id="modalConfirm" type="button">Começar agora</button>
       </div>
     </div>

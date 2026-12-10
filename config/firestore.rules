@@ -9,6 +9,15 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
+    // Figma submissions (public read). Votes are separate non-ranking validations.
+    // No auth: one-per-person and one-vote-per-browser are enforced client-side.
+    match /figma_submissions/{docId} {
+      allow read: if true;
+      allow create: if isValidFigmaSubmission();
+      allow update: if isValidFigmaVote() || isValidFigmaLinkUpdate();
+      allow delete: if false;
+    }
+
     function isValidResult() {
       let d = request.resource.data;
       return d.keys().hasOnly([
@@ -33,6 +42,50 @@ service cloud.firestore {
         && d.timeMs <= 3600000
         && d.completed is bool
         && d.createdAt == request.time;
+    }
+
+    function isFigmaUrl(url) {
+      return url is string
+        && url.size() >= 12
+        && url.size() <= 500
+        && url.matches('https://([A-Za-z0-9-]+\\.)?figma\\.com/.*');
+    }
+
+    function isValidFigmaSubmission() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['playerName', 'blockNum', 'url', 'votes', 'createdAt'])
+        && d.playerName is string
+        && d.playerName.size() >= 2
+        && d.playerName.size() <= 60
+        && d.blockNum is int
+        && d.blockNum >= 1
+        && d.blockNum <= 4
+        && isFigmaUrl(d.url)
+        && d.votes is int
+        && d.votes == 0
+        && d.createdAt == request.time;
+    }
+
+    // Only allow +1 vote increments; no other field may change.
+    function isValidFigmaVote() {
+      let before = resource.data;
+      let after = request.resource.data;
+      return after.diff(before).affectedKeys().hasOnly(['votes'])
+        && before.votes is int
+        && after.votes is int
+        && after.votes == before.votes + 1;
+    }
+
+    // Allow the owner (same stored name) to update only the Figma link.
+    function isValidFigmaLinkUpdate() {
+      let before = resource.data;
+      let after = request.resource.data;
+      return after.diff(before).affectedKeys().hasOnly(['url'])
+        && before.playerName == after.playerName
+        && before.blockNum == after.blockNum
+        && before.votes == after.votes
+        && before.createdAt == after.createdAt
+        && isFigmaUrl(after.url);
     }
   }
 }

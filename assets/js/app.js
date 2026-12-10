@@ -13,6 +13,13 @@ const TRACKS = {
     fileLabel: 'Python',
     editorPlaceholder: '# Escreva sua solução aqui',
     commentPrefix: '#',
+  },
+  figma: {
+    label: 'Figma',
+    short: 'Fig',
+    fileLabel: 'Figma',
+    editorPlaceholder: '',
+    commentPrefix: '',
   }
 };
 
@@ -546,11 +553,120 @@ CHALLENGES_BY_LANG.python = [
   },
 ];
 
+// ==================== FIGMA DESIGN TRACK ====================
+// New 60-minute prototyping track. Each block is a single design brief;
+// deliveries are Figma links stored in Firestore and validated by votes.
+const FIGMA_BLOCKS = [
+  {
+    block: 1,
+    title: 'A Portaria do CD',
+    subtitle: 'Tela de Validação de Acesso',
+    level: 'Baixo',
+    levelNote: 'Sprint rápida de UI',
+    focus: 'Componentes básicos, estados e tipografia',
+    estimate: 60,
+    scenario: 'O porteiro do Centro de Distribuição LogiFlow precisa de uma tela extremamente limpa e direta em um tablet para digitar ou simular a leitura de crachás de funcionários. A interface não pode gerar dúvidas visuais.',
+    challenge: 'Desenhe a Tela de Portaria contendo um campo de input de texto para o código do crachá, um botão de ação principal (“Verificar Acesso”) e um espaço reservado para o feedback visual, que mudará de estado dependendo do resultado.',
+    deliverables: [
+      'Campo de input de texto para inserir o código do crachá.',
+      'Botão de ação principal com o rótulo “Verificar Acesso”.',
+      'Área de feedback visual preparada para os três estados.',
+      'Estado inicial: campo vazio, sem mensagem de erro.',
+      'Estado de sucesso: crachá válido “A12345”, card verde com os dados do colaborador.',
+      'Estado de erro: crachá inválido, alerta visual claro de acesso negado.'
+    ],
+    constraints: [
+      'Paleta restrita a no máximo 3 cores: fundo neutro, cor primária para ações e cores de feedback (verde para sucesso, vermelho para erro).',
+      'Entregue os 3 estados no Figma usando Variants ou frames separados.',
+      'Foco em componentes básicos, estados e tipografia, sem excesso de elementos.'
+    ],
+    frame: 'Tablet — frame fixo (ex.: 1024 × 768 px)'
+  },
+  {
+    block: 2,
+    title: 'Painel de Controle de Estoque Crítico',
+    subtitle: 'Dashboard UI',
+    level: 'Intermediário',
+    levelNote: 'Auto Layout e hierarquia',
+    focus: 'Auto Layout, hierarquia visual e badges',
+    estimate: 60,
+    scenario: 'O almoxarife chefe chega para o turno e precisa visualizar imediatamente quais produtos atingiram nível crítico de estoque e exigem reposição urgente, sem precisar caçar a informação em planilhas.',
+    challenge: 'Projete um Dashboard de Ruptura de Estoque contendo um cabeçalho com o título do setor e um indicador numérico total de itens em alerta, além de uma listagem com pelo menos 3 cards de produtos em situação crítica.',
+    deliverables: [
+      'Cabeçalho com o título do setor e o total de itens em alerta.',
+      'Listagem com pelo menos 3 cards de produtos em situação crítica.',
+      'Cada card deve exibir nome do produto, quantidade atual, quantidade mínima exigida e tag de alerta visual.',
+      'O card do produto deve ser um Componente reutilizável do Figma.'
+    ],
+    constraints: [
+      'Uso obrigatório de Auto Layout em todos os elementos da listagem de cards.',
+      'Espaçamentos consistentes de 8 px e 16 px.',
+      'Hierarquia visual clara: o alerta precisa ser percebido em poucos segundos.'
+    ],
+    frame: 'Desktop — 1440 px (ou tablet, se justificado)'
+  },
+  {
+    block: 3,
+    title: 'Central de Cotação de Insumos',
+    subtitle: 'Interface de Comparação',
+    level: 'Intermediário-Avançado',
+    levelNote: 'Variantes e comparação',
+    focus: 'Variantes de componentes, tabelas e cards comparativos',
+    estimate: 60,
+    scenario: 'O setor de compras precisa comparar em tempo real as cotações de um mesmo insumo fornecidas por diferentes parceiros para decidir qual oferta adicionar ao carrinho de compras com o menor custo.',
+    challenge: 'Crie uma Tela de Comparação de Fornecedores para um insumo (ex.: “Luvas de Proteção”) exibindo um card em destaque com o produto selecionado, uma tabela ou grid lateral com 3 fornecedores e um botão de ação para “Selecionar Melhor Oferta”.',
+    deliverables: [
+      'Card em destaque com o produto selecionado.',
+      'Tabela ou grid lateral com 3 fornecedores diferentes.',
+      'Cada fornecedor deve exibir nome, preço unitário e prazo de entrega.',
+      'Botão de ação “Selecionar Melhor Oferta”.',
+      'Card do fornecedor com as variantes Padrão e Selecionado.'
+    ],
+    constraints: [
+      'O card do fornecedor deve possuir duas variantes: Padrão e Selecionado (destaque em borda/cor).',
+      'O layout deve caber perfeitamente em um frame fixo (iPhone 14 ou Desktop 1440 px), sem rolagem infinita.',
+      'A comparação de preços deve ficar evidente sem exigir esforço de leitura.'
+    ],
+    frame: 'Mobile iPhone 14 ou Desktop 1440 px — frame fixo'
+  },
+  {
+    block: 4,
+    title: 'O Painel de Expedição e Rastreio',
+    subtitle: 'Prototipagem Interativa',
+    level: 'Avançado',
+    levelNote: 'Fluxo e prototipagem',
+    focus: 'Fluxo, interações de clique e transição de telas',
+    estimate: 60,
+    scenario: 'O operador de logística precisa gerenciar a fila de expedição de pedidos do dia. Ao clicar em um pedido específico na fila, o sistema deve abrir uma gaveta (drawer) ou transicionar para uma tela detalhada mostrando a linha do tempo (timeline) do status da entrega.',
+    challenge: 'Prototipe um fluxo de duas telas conectadas: a Fila de Expedição, com pelo menos 3 pedidos ordenados por prioridade (ID e status atual), e os Detalhes do Pedido, uma tela ou overlay que abre ao clicar no primeiro pedido com a timeline de entrega detalhada.',
+    deliverables: [
+      'Tela 1 — Fila de Expedição com pelo menos 3 pedidos ordenados por prioridade.',
+      'Cada pedido deve exibir ID e status atual (“Em Trânsito” ou “Pendente”).',
+      'Tela 2 — Detalhes do Pedido em tela cheia ou overlay (drawer).',
+      'Timeline de entrega detalhada dentro dos detalhes do pedido.',
+      'Protótipo conectado da Tela 1 para a Tela 2.'
+    ],
+    constraints: [
+      'Conexão prototipada obrigatória usando a aba Prototype do Figma.',
+      'Ligue o card do pedido na Tela 1 à Tela 2 usando Smart Animate ou Slide In.',
+      'Entregue apenas o fluxo de ida: clique no pedido → abertura dos detalhes.'
+    ],
+    frame: 'Desktop — 1440 px (drawer/overlay)'
+  }
+];
+
+function getFigmaBlock(blockNum) {
+  return FIGMA_BLOCKS.find((b) => b.block === Number(blockNum)) || null;
+}
+
 function getChallenges(lang) {
   return CHALLENGES_BY_LANG[lang] || [];
 }
 
 function getBlocks(lang) {
+  if (lang === 'figma') {
+    return FIGMA_BLOCKS.map((b) => Object.assign({}, b, { challengeIds: [] }));
+  }
   const list = getChallenges(lang);
   const map = new Map();
   for (const c of list) {
@@ -567,7 +683,16 @@ function getBlockChallenges(lang, blockNum) {
 }
 // ==================== STATE ====================
 const STORAGE_KEY = 'code-arena-v4';
-const DURATION_MS = 60 * 60 * 1000; // 1 hour per block
+const DURATION_MS = 60 * 60 * 1000; // default: 1 hour per code block
+const TRACK_DURATION_MS = {
+  javascript: 60 * 60 * 1000,
+  python: 60 * 60 * 1000,
+  figma: 60 * 60 * 1000, // 60 minutes per design block
+};
+
+function getDurationMs(lang) {
+  return TRACK_DURATION_MS[lang] || DURATION_MS;
+}
 
 function defaultChallengeState(c) {
   return { id: c.id, solved: false, solvedAtMs: null, code: c.starterCode };
@@ -588,6 +713,10 @@ function defaultBlockState(lang, blockNum) {
     timedOut: false,
     currentChallengeId: challenges.length ? challenges[0].id : null,
     challenges: map,
+    // Figma track: local marker for the player's submitted link.
+    figmaSubmitted: false,
+    figmaUrl: '',
+    figmaSubmittedAt: null,
   };
 }
 
@@ -613,6 +742,7 @@ const progressPill = $('progressPill');
 const progressText = $('progressText');
 const chooseJs = $('chooseJs');
 const choosePy = $('choosePy');
+const chooseFigma = $('chooseFigma');
 const blocksGrid = $('blocksGrid');
 const blocksTitle = $('blocksTitle');
 const blocksLead = $('blocksLead');
@@ -661,8 +791,11 @@ const btnFinishHome = $('btnFinishHome');
 const toastEl = $('toast');
 const blockScenario = $('blockScenario');
 const blockFocus = $('blockFocus');
-const namePill = $('namePill');
-const namePillValue = $('namePillValue');
+const modalNameField = $('modalNameField');
+const modalPlayerName = $('modalPlayerName');
+const modalNameNote = $('modalNameNote');
+const modalReset = $('modalReset');
+const btnResetBlock = $('btnResetBlock');
 const rankingPanel = $('rankingPanel');
 const rankingTitle = $('rankingTitle');
 const rankingLead = $('rankingLead');
@@ -674,6 +807,41 @@ const rankingBestTime = $('rankingBestTime');
 const rankingFinished = $('rankingFinished');
 const rankingPodium = $('rankingPodium');
 const btnRefreshRanking = $('btnRefreshRanking');
+const figmaPanel = $('figmaPanel');
+const figmaBlockSelect = $('figmaBlockSelect');
+const figmaSubmitForm = $('figmaSubmitForm');
+const figmaPlayerName = $('figmaPlayerName');
+const figmaLinkInput = $('figmaLinkInput');
+const figmaSubmitNote = $('figmaSubmitNote');
+const figmaList = $('figmaList');
+const figmaNote = $('figmaNote');
+const btnRefreshFigma = $('btnRefreshFigma');
+const codeWorkspace = $('codeWorkspace');
+const designWorkspace = $('designWorkspace');
+const designSidebar = $('designSidebar');
+const designBreadcrumb = $('designBreadcrumb');
+const designTitle = $('designTitle');
+const designSubtitle = $('designSubtitle');
+const designLevelTag = $('designLevelTag');
+const designTimeTag = $('designTimeTag');
+const designStatusTag = $('designStatusTag');
+const designSubmittedTime = $('designSubmittedTime');
+const designSubmittedTimeValue = $('designSubmittedTimeValue');
+const designScenario = $('designScenario');
+const designFrame = $('designFrame');
+const designChallenge = $('designChallenge');
+const designDeliverables = $('designDeliverables');
+const designConstraints = $('designConstraints');
+const designDeliveryStatus = $('designDeliveryStatus');
+const designSubmitForm = $('designSubmitForm');
+const designPlayerName = $('designPlayerName');
+const designLinkInput = $('designLinkInput');
+const designSubmitNote = $('designSubmitNote');
+const designCurrentLink = $('designCurrentLink');
+const btnDesignGallery = $('btnDesignGallery');
+const btnDesignFinish = $('btnDesignFinish');
+const finishSaveBox = $('finishSaveBox');
+const finishSolvedLabel = $('finishSolvedLabel');
 const playerNameInput = $('playerNameInput');
 const btnSaveResult = $('btnSaveResult');
 const saveResultNote = $('saveResultNote');
@@ -733,6 +901,9 @@ function ensureBlockState(lang, blockNum) {
     if (!b.currentChallengeId || !b.challenges[b.currentChallengeId]) {
       b.currentChallengeId = challenges[0] ? challenges[0].id : null;
     }
+    if (typeof b.figmaSubmitted !== 'boolean') b.figmaSubmitted = false;
+    if (typeof b.figmaUrl !== 'string') b.figmaUrl = '';
+    if (b.figmaSubmittedAt === undefined) b.figmaSubmittedAt = null;
   }
   return state.blocks[key];
 }
@@ -767,13 +938,13 @@ function getElapsedMs(bs) {
 }
 
 function getRemainingMs(bs) {
-  return Math.max(0, DURATION_MS - getElapsedMs(bs));
+  return Math.max(0, getDurationMs(bs && bs.lang) - getElapsedMs(bs));
 }
 
 function updateTimerDisplay() {
   const bs = getActiveBlockState();
   if (!bs || !bs.started) {
-    timerValue.textContent = '60:00';
+    timerValue.textContent = formatMs(getDurationMs(state.lang || 'javascript'));
     timerPill.classList.remove('running', 'warning', 'danger');
     timerLabel.textContent = 'Tempo do bloco';
     return;
@@ -813,7 +984,7 @@ function stopTimer() {
 function handleTimeUp() {
   const bs = getActiveBlockState();
   if (!bs || bs.finished) return;
-  bs.elapsedMs = DURATION_MS;
+  bs.elapsedMs = getDurationMs(bs.lang);
   bs.finished = true;
   bs.timedOut = true;
   bs.finishTime = Date.now();
@@ -825,18 +996,27 @@ function handleTimeUp() {
 
 // ==================== PROGRESS ====================
 function blockSolvedCount(bs) {
-  if (!bs) return 0;
+  if (!bs || !bs.challenges) return 0;
   return Object.values(bs.challenges).filter((c) => c.solved).length;
 }
 
 function blockTotalCount(lang, blockNum) {
+  if (lang === 'figma') return 1;
   return getBlockChallenges(lang, blockNum).length;
 }
 
 function updateGlobalProgress() {
   const bs = getActiveBlockState();
   if (!bs) {
-    if (state.lang) {
+    if (state.lang === 'figma') {
+      const blocks = getBlocks('figma');
+      let delivered = 0;
+      blocks.forEach((b) => {
+        const bstate = state.blocks[blockKey('figma', b.block)];
+        if (bstate && bstate.figmaSubmitted) delivered++;
+      });
+      progressText.textContent = delivered + '/' + blocks.length + ' entregues';
+    } else if (state.lang) {
       const blocks = getBlocks(state.lang);
       let solved = 0;
       let total = 0;
@@ -849,6 +1029,12 @@ function updateGlobalProgress() {
     } else {
       progressText.textContent = '0/12 concluídos';
     }
+    return;
+  }
+  if (bs.lang === 'figma') {
+    progressText.textContent = bs.figmaSubmitted ? 'Entrega enviada' : 'Entrega pendente';
+    sidebarProgressFill.style.width = bs.figmaSubmitted ? '100%' : '0%';
+    sidebarProgressText.textContent = bs.figmaSubmitted ? '1 de 1' : '0 de 1';
     return;
   }
   const solved = blockSolvedCount(bs);
@@ -1087,46 +1273,71 @@ function renderBlocksScreen() {
   const lang = state.lang || 'javascript';
   const blocks = getBlocks(lang);
   const track = TRACKS[lang];
+  const isDesign = lang === 'figma';
   blocksTitle.textContent = 'Blocos de ' + track.label;
-  blocksLead.textContent = 'Selecione um bloco para iniciar. Cada bloco tem 3 desafios e um cronômetro de 1 hora. O tempo começa quando você iniciar o bloco.';
+
+  if (isDesign) {
+    blocksLead.textContent = 'Selecione um bloco de prototipagem. Cada bloco tem 60 minutos, um briefing de design e um espaço para enviar o link do Figma. Os links podem receber votos de validação (não contam para o ranking).';
+  } else {
+    blocksLead.textContent = 'Selecione um bloco para iniciar. Cada bloco tem 3 desafios e um cronômetro de 1 hora. O tempo começa quando você iniciar o bloco.';
+  }
+
+  if (rankingPanel) rankingPanel.hidden = isDesign;
+  if (figmaPanel) figmaPanel.hidden = !isDesign;
+  if (isDesign && figmaBlockSelect) {
+    const current = Number(figmaBlockSelect.value) || 1;
+    const target = state.activeBlock || current;
+    figmaBlockSelect.value = String(Math.min(4, Math.max(1, target)));
+  }
 
   let html = '';
   for (const b of blocks) {
     const bs = ensureBlockState(lang, b.block);
-    const solved = blockSolvedCount(bs);
-    const total = b.challengeIds.length;
-    const pct = Math.round((solved / total) * 100);
+    const solved = isDesign ? (bs.figmaSubmitted ? 1 : 0) : blockSolvedCount(bs);
+    const total = isDesign ? 1 : b.challengeIds.length;
+    const pct = isDesign ? (solved ? 100 : 0) : Math.round((solved / total) * 100);
     let statusLabel = 'Não iniciado';
     let statusClass = '';
-    if (bs.finished && solved === total) { statusLabel = 'Concluído'; statusClass = 'is-done'; }
+    if (bs.finished && (isDesign ? bs.figmaSubmitted : solved === total)) { statusLabel = 'Concluído'; statusClass = 'is-done'; }
     else if (bs.finished && bs.timedOut) { statusLabel = 'Tempo encerrado'; statusClass = 'is-timeout'; }
+    else if (isDesign && bs.figmaSubmitted) { statusLabel = 'Entrega enviada'; statusClass = 'is-done'; }
+    else if (bs.finished) { statusLabel = 'Finalizado'; }
     else if (bs.started) { statusLabel = 'Em andamento'; statusClass = 'is-active'; }
 
     const timeInfo = bs.started
       ? (bs.finished ? ('Tempo: ' + formatMsLong(bs.elapsedMs || getElapsedMs(bs))) : ('Restante: ' + formatMs(getRemainingMs(bs))))
-      : '60:00 disponíveis';
+      : (formatMs(getDurationMs(lang)) + ' disponíveis');
 
-    html += '<button class="block-card" type="button" data-block="' + b.block + '">';
+    html += '<button class="block-card' + (isDesign ? ' block-card-design' : '') + '" type="button" data-block="' + b.block + '">';
     html += '  <div class="block-card-top">';
     html += '    <span class="block-number">Bloco ' + b.block + '</span>';
     html += '    <span class="block-status ' + statusClass + '">' + statusLabel + '</span>';
     html += '  </div>';
     html += '  <p class="block-level">' + escapeHtml(b.level) + '</p>';
     html += '  <h2 class="block-title">' + escapeHtml(b.title) + '</h2>';
+    if (isDesign) {
+      html += '  <p class="block-subtitle">' + escapeHtml(b.subtitle || '') + '</p>';
+    }
     html += '  <p class="block-objective"><span class="block-objective-label">Cenário: </span>' + escapeHtml(b.scenario) + '</p>';
     html += '  <p class="block-focus"><span class="block-objective-label">Foco: </span>' + escapeHtml(b.focus) + '</p>';
     html += '  <div class="block-meta">';
-    html += '    <span class="meta-item"><strong>' + total + '</strong> desafios</span>';
-    html += '    <span class="meta-dot"></span>';
-    html += '    <span class="meta-item"><strong>45</strong> min estimados</span>';
+    if (isDesign) {
+      html += '    <span class="meta-item"><strong>1</strong> entrega</span>';
+      html += '    <span class="meta-dot"></span>';
+      html += '    <span class="meta-item"><strong>60</strong> min</span>';
+    } else {
+      html += '    <span class="meta-item"><strong>' + total + '</strong> desafios</span>';
+      html += '    <span class="meta-dot"></span>';
+      html += '    <span class="meta-item"><strong>60</strong> min</span>';
+    }
     html += '    <span class="meta-dot"></span>';
     html += '    <span class="meta-item">' + escapeHtml(timeInfo) + '</span>';
     html += '  </div>';
     html += '  <div class="block-progress-row">';
     html += '    <div class="block-progress-bar"><div class="block-progress-fill" style="width:' + pct + '%"></div></div>';
-    html += '    <span class="block-progress-text">' + solved + '/' + total + '</span>';
+    html += '    <span class="block-progress-text">' + (isDesign ? (solved ? 'Entregue' : 'Pendente') : (solved + '/' + total)) + '</span>';
     html += '  </div>';
-    html += '  <span class="track-cta">' + (bs.started && !bs.finished ? 'Continuar bloco' : (bs.finished ? 'Rever bloco' : 'Iniciar bloco')) + ' <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>';
+    html += '  <span class="track-cta">' + (bs.started && !bs.finished ? 'Continuar bloco' : (bs.finished ? 'Rever bloco' : (isDesign ? 'Abrir briefing' : 'Iniciar bloco'))) + ' <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>';
     html += '</button>';
   }
   blocksGrid.innerHTML = html;
@@ -1146,7 +1357,7 @@ function onBlockSelected(blockNum) {
   saveState();
 
   if (bs.started && !bs.finished) {
-    enterWorkspace(lang, blockNum);
+    openActiveBlockModal(lang, blockNum);
     return;
   }
   if (bs.started && bs.finished) {
@@ -1156,20 +1367,62 @@ function onBlockSelected(blockNum) {
   openStartBlockModal(lang, blockNum);
 }
 
-function hideRestartButton() {
-  const restartBtn = document.getElementById('modalRestart');
-  if (restartBtn) restartBtn.style.display = 'none';
+function abandonBlock(lang, blockNum) {
+  const bs = ensureBlockState(lang, blockNum);
+  stopTimer();
+  resetBlockState(lang, blockNum);
+  state.activeBlock = null;
+  saveState();
+  renderBlocksScreen();
+  showScreen('blocks');
+  updateTimerDisplay();
+  updateGlobalProgress();
+  showToast('Bloco resetado. Você pode iniciar novamente quando quiser.');
+  if (lang === 'figma') loadFigmaSubmissions(blockNum);
+  else loadRanking();
 }
 
 function openStartBlockModal(lang, blockNum) {
   const b = getBlocks(lang).find((x) => x.block === blockNum);
   pendingAction = { type: 'start-block', lang, blockNum };
   modalTitle.textContent = 'Iniciar Bloco ' + blockNum + '?';
+  const durationLabel = '<strong>60 minutos</strong>';
+  const detail = lang === 'figma'
+    ? 'Use o tempo para explorar o briefing, montar os componentes e prototipar no Figma.'
+    : 'O tempo será contabilizado para este bloco até você concluir os desafios ou o tempo acabar.';
   modalBody.innerHTML = '<strong>' + escapeHtml(b ? b.title : 'Bloco ' + blockNum) + '</strong><br><br>'
-    + 'O cronômetro de <strong>1 hora</strong> começará assim que você confirmar. O tempo será contabilizado para este bloco até você concluir os desafios ou o tempo acabar.';
+    + 'O cronômetro de ' + durationLabel + ' começará assim que você confirmar. ' + detail;
   modalConfirm.textContent = 'Começar agora';
   modalConfirm.dataset.action = 'start-block';
-  hideRestartButton();
+  showModalNameField(true);
+  if (modalReset) { modalReset.hidden = true; modalReset.onclick = null; }
+  modalOverlay.hidden = false;
+  if (modalPlayerName && !modalPlayerName.value.trim()) modalPlayerName.focus();
+  else modalConfirm.focus();
+}
+
+function openActiveBlockModal(lang, blockNum) {
+  const b = getBlocks(lang).find((x) => x.block === blockNum);
+  const bs = ensureBlockState(lang, blockNum);
+  pendingAction = { type: 'resume-block', lang, blockNum };
+  modalTitle.textContent = 'Bloco ' + blockNum + ' em andamento';
+  const progress = lang === 'figma'
+    ? (bs.figmaSubmitted ? 'Entrega já enviada.' : 'Entrega ainda não enviada.')
+    : (blockSolvedCount(bs) + '/' + blockTotalCount(lang, blockNum) + ' desafios concluídos.');
+  modalBody.innerHTML = '<strong>' + escapeHtml(b ? b.title : 'Bloco ' + blockNum) + '</strong><br><br>'
+    + progress + ' O cronômetro continua contando.<br><br>'
+    + '<span class="modal-muted">Se você desistir, o progresso local e o tempo deste bloco serão resetados.</span>';
+  modalConfirm.textContent = 'Continuar bloco';
+  modalConfirm.dataset.action = 'resume-block';
+  showModalNameField(false);
+  if (modalReset) {
+    modalReset.hidden = false;
+    modalReset.textContent = 'Desistir e resetar';
+    modalReset.onclick = () => {
+      closeModal();
+      abandonBlock(lang, blockNum);
+    };
+  }
   modalOverlay.hidden = false;
   modalConfirm.focus();
 }
@@ -1181,29 +1434,28 @@ function openFinishedBlockModal(lang, blockNum) {
   const total = blockTotalCount(lang, blockNum);
   pendingAction = { type: 'review-block', lang, blockNum };
   modalTitle.textContent = 'Bloco ' + blockNum;
-  modalBody.innerHTML = '<strong>' + escapeHtml(b ? b.title : 'Bloco ' + blockNum) + '</strong><br><br>'
-    + 'Este bloco já foi iniciado (' + solved + '/' + total + ' desafios concluídos). Você pode rever suas respostas ou reiniciar o bloco (o cronômetro e o progresso deste bloco serão zerados).';
-  modalConfirm.textContent = 'Rever respostas';
+  if (lang === 'figma') {
+    modalBody.innerHTML = '<strong>' + escapeHtml(b ? b.title : 'Bloco ' + blockNum) + '</strong><br><br>'
+      + (bs.figmaSubmitted ? 'Este bloco já tem uma entrega enviada. ' : 'Este bloco foi iniciado e ainda não tem entrega enviada. ')
+      + 'Você pode rever o briefing ou resetar o bloco localmente (o cronômetro e o progresso local serão zerados; o link enviado na galeria não é apagado).';
+    modalConfirm.textContent = 'Rever briefing';
+  } else {
+    modalBody.innerHTML = '<strong>' + escapeHtml(b ? b.title : 'Bloco ' + blockNum) + '</strong><br><br>'
+      + 'Este bloco já foi iniciado (' + solved + '/' + total + ' desafios concluídos). Você pode rever suas respostas ou resetar o bloco localmente (o cronômetro e o progresso deste bloco serão zerados).';
+    modalConfirm.textContent = 'Rever respostas';
+  }
   modalConfirm.dataset.action = 'review-block';
+  showModalNameField(false);
+  if (modalReset) {
+    modalReset.hidden = false;
+    modalReset.textContent = 'Resetar bloco';
+    modalReset.onclick = () => {
+      closeModal();
+      abandonBlock(lang, blockNum);
+    };
+  }
   modalOverlay.hidden = false;
   modalConfirm.focus();
-  let restartBtn = document.getElementById('modalRestart');
-  if (!restartBtn) {
-    restartBtn = document.createElement('button');
-    restartBtn.id = 'modalRestart';
-    restartBtn.className = 'btn btn-secondary';
-    restartBtn.type = 'button';
-    restartBtn.textContent = 'Reiniciar bloco';
-    modalConfirm.parentNode.insertBefore(restartBtn, modalConfirm);
-  }
-  restartBtn.style.display = '';
-  restartBtn.onclick = () => {
-    const payload = pendingAction;
-    closeModal();
-    if (payload && payload.type === 'review-block') {
-      startBlock(payload.lang, payload.blockNum);
-    }
-  };
 }
 
 // ==================== WORKSPACE RENDER ====================
@@ -1343,6 +1595,19 @@ function showScreen(name) {
 function closeModal() {
   modalOverlay.hidden = true;
   pendingAction = null;
+  if (modalReset) { modalReset.hidden = true; modalReset.onclick = null; }
+}
+
+function showModalNameField(show, note) {
+  if (modalNameField) modalNameField.hidden = !show;
+  if (modalPlayerName) {
+    modalPlayerName.value = getPlayerName();
+    modalPlayerName.classList.toggle('input-error', false);
+  }
+  if (modalNameNote) {
+    modalNameNote.textContent = note || 'O nome será usado no ranking e na galeria deste bloco.';
+    modalNameNote.className = 'modal-field-note';
+  }
 }
 
 function startBlock(lang, blockNum) {
@@ -1369,41 +1634,430 @@ function enterWorkspace(lang, blockNum) {
   ensureBlockState(lang, blockNum);
   saveState();
   showScreen('workspace');
-  renderNav();
-  renderChallenge();
+
+  if (lang === 'figma') {
+    if (challengeNav) challengeNav.hidden = true;
+    if (designSidebar) designSidebar.hidden = false;
+    if (codeWorkspace) codeWorkspace.hidden = true;
+    if (designWorkspace) designWorkspace.hidden = false;
+    renderFigmaWorkspace(blockNum);
+  } else {
+    if (challengeNav) challengeNav.hidden = false;
+    if (designSidebar) designSidebar.hidden = true;
+    if (codeWorkspace) codeWorkspace.hidden = false;
+    if (designWorkspace) designWorkspace.hidden = true;
+    renderNav();
+    renderChallenge();
+  }
+
   updateGlobalProgress();
   startTimer();
-  const workspace = document.querySelector('.workspace');
+  const workspace = document.querySelector('.workspace:not([hidden])');
   if (workspace) workspace.scrollTop = 0;
+}
+
+// ==================== FIGMA DELIVERIES / VALIDATION VOTES ====================
+const FIGMA_COLLECTION = 'figma_submissions';
+const FIGMA_VOTES_KEY = 'code-arena-figma-votes';
+let figmaCache = {};
+let figmaLoadSeq = 0;
+
+function normalizePlayerKey(name) {
+  return String(name || '').trim().replace(/\s+/g, ' ').toLowerCase();
+}
+
+function normalizeFigmaUrl(raw) {
+  const value = String(raw || '').trim();
+  if (!value) return null;
+  let url;
+  try {
+    url = new URL(value);
+  } catch (e) {
+    if (/^https?:\/\//i.test(value)) return null;
+    try { url = new URL('https://' + value); } catch (e2) { return null; }
+  }
+  if (url.protocol !== 'https:') return null;
+  const host = url.hostname.toLowerCase();
+  if (host !== 'figma.com' && !host.endsWith('.figma.com')) return null;
+  return url.href;
+}
+
+function getVotedIds() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(FIGMA_VOTES_KEY) || '[]');
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (e) { return []; }
+}
+
+function hasVoted(docId) {
+  return getVotedIds().indexOf(docId) !== -1;
+}
+
+function markVoted(docId) {
+  const ids = getVotedIds();
+  if (ids.indexOf(docId) === -1) {
+    ids.push(docId);
+    try { localStorage.setItem(FIGMA_VOTES_KEY, JSON.stringify(ids)); } catch (e) { /* ignore */ }
+  }
+}
+
+function getOwnSubmission(blockNum, name) {
+  const key = normalizePlayerKey(name || getPlayerName());
+  if (!key) return null;
+  return (figmaCache[blockNum] || []).find((s) => normalizePlayerKey(s.playerName) === key) || null;
+}
+
+function renderFigmaWorkspace(blockNum) {
+  const bs = getActiveBlockState();
+  const b = getFigmaBlock(blockNum);
+  if (!bs || !b) return;
+
+  const track = TRACKS.figma;
+  sidebarLangLabel.textContent = track.label;
+  sidebarTitle.textContent = 'Bloco ' + blockNum;
+  sidebarBlockName.textContent = b.title;
+
+  designBreadcrumb.textContent = 'Figma · Bloco ' + blockNum;
+  designTitle.textContent = b.title;
+  if (designSubtitle) designSubtitle.textContent = b.subtitle;
+  if (designLevelTag) {
+    designLevelTag.textContent = b.level;
+    designLevelTag.title = b.levelNote;
+  }
+  if (designTimeTag) designTimeTag.textContent = '60 min';
+
+  if (designStatusTag) {
+    designStatusTag.classList.remove('solved');
+    if (bs.figmaSubmitted) {
+      designStatusTag.textContent = 'Entrega enviada';
+      designStatusTag.classList.add('solved');
+    } else if (bs.finished && bs.timedOut) {
+      designStatusTag.textContent = 'Tempo encerrado';
+    } else if (bs.finished) {
+      designStatusTag.textContent = 'Finalizado';
+    } else {
+      designStatusTag.textContent = bs.started ? 'Em andamento' : 'Pendente';
+    }
+  }
+
+  if (designSubmittedTime) {
+    const hasTime = bs.figmaSubmitted && bs.figmaSubmittedAt != null;
+    designSubmittedTime.hidden = !hasTime;
+    if (hasTime) designSubmittedTimeValue.textContent = formatMsLong(bs.figmaSubmittedAt);
+  }
+
+  if (designScenario) designScenario.textContent = b.scenario;
+  if (designFrame) designFrame.textContent = b.frame;
+  if (designChallenge) designChallenge.textContent = b.challenge;
+  if (designDeliverables) {
+    designDeliverables.innerHTML = b.deliverables.map((d) =>
+      '<li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>' + escapeHtml(d) + '</span></li>'
+    ).join('');
+  }
+  if (designConstraints) {
+    designConstraints.innerHTML = b.constraints.map((c) =>
+      '<li><i class="fa-solid fa-lock" aria-hidden="true"></i><span>' + escapeHtml(c) + '</span></li>'
+    ).join('');
+  }
+
+  if (designDeliveryStatus) {
+    designDeliveryStatus.textContent = bs.figmaSubmitted ? 'Enviada' : 'Ainda não enviada';
+    designDeliveryStatus.classList.toggle('ok', !!bs.figmaSubmitted);
+  }
+  if (designCurrentLink) {
+    if (bs.figmaUrl) {
+      designCurrentLink.hidden = false;
+      designCurrentLink.innerHTML = '<span class="design-current-label"><i class="fa-solid fa-link" aria-hidden="true"></i> Link enviado:</span> '
+        + '<a href="' + escapeHtml(bs.figmaUrl) + '" target="_blank" rel="noopener noreferrer">Abrir no Figma <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>';
+    } else {
+      designCurrentLink.hidden = true;
+      designCurrentLink.innerHTML = '';
+    }
+  }
+
+  if (designPlayerName) designPlayerName.value = getPlayerName();
+  if (designLinkInput) {
+    const own = getOwnSubmission(blockNum);
+    designLinkInput.value = bs.figmaUrl || (own ? own.url : '');
+  }
+  if (designSubmitNote) {
+    designSubmitNote.textContent = '';
+    designSubmitNote.className = 'figma-submit-note';
+  }
+}
+
+function figmaItemHtml(item, blockNum) {
+  const myKey = normalizePlayerKey(getPlayerName());
+  const own = !!myKey && normalizePlayerKey(item.playerName) === myKey;
+  const voted = hasVoted(item.id);
+  const disabled = voted || own;
+  const title = own ? 'Você não pode votar no próprio link.' : (voted ? 'Você já votou neste link.' : 'Validar este link');
+  return '<article class="figma-item' + (own ? ' is-own' : '') + '">'
+    + '<span class="figma-item-avatar" aria-hidden="true">' + escapeHtml(playerInitials(item.playerName)) + '</span>'
+    + '<div class="figma-item-main">'
+    +   '<div class="figma-item-top">'
+    +     '<span class="figma-item-name">' + escapeHtml(item.playerName) + '</span>'
+    +     (own ? '<span class="figma-own-badge">Seu link</span>' : '')
+    +   '</div>'
+    +   '<a class="figma-item-link" href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer">'
+    +     '<i class="fa-brands fa-figma" aria-hidden="true"></i> Abrir protótipo '
+    +     '<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>'
+    +   '</a>'
+    + '</div>'
+    + '<div class="figma-item-votes">'
+    +   '<button class="figma-vote-btn' + (voted ? ' is-voted' : '') + '" type="button" data-id="' + escapeHtml(item.id) + '"'
+    +     (disabled ? ' disabled' : '') + ' title="' + escapeHtml(title) + '">'
+    +     '<i class="fa-solid fa-thumbs-up" aria-hidden="true"></i><span>' + item.votes + '</span>'
+    +   '</button>'
+    +   '<span class="figma-vote-label">' + (item.votes === 1 ? 'voto' : 'votos') + '</span>'
+    + '</div>'
+    + '</article>';
+}
+
+function renderFigmaSubmissions(blockNum, items) {
+  if (!figmaList) return;
+  if (!items.length) {
+    figmaList.innerHTML = '<div class="figma-empty">'
+      + '<i class="fa-regular fa-folder-open" aria-hidden="true"></i>'
+      + '<p>Nenhum link enviado para este bloco ainda. Seja o primeiro a entregar.</p>'
+      + '</div>';
+    return;
+  }
+  figmaList.innerHTML = items.map((item) => figmaItemHtml(item, blockNum)).join('');
+  figmaList.querySelectorAll('.figma-vote-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      voteFigmaSubmission(blockNum, btn.getAttribute('data-id'), btn);
+    });
+  });
+}
+
+async function loadFigmaSubmissions(blockNum) {
+  if (!figmaList && !screenWorkspace) return;
+  blockNum = Number(blockNum) || 1;
+  if (figmaList) {
+    figmaList.innerHTML = '<div class="figma-empty"><i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Carregando entregas...</div>';
+  }
+  if (figmaNote) figmaNote.textContent = '';
+
+  const db = getDb();
+  if (!db) {
+    if (figmaList) {
+      figmaList.innerHTML = '<div class="figma-empty">'
+        + '<i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>'
+        + '<p>Entregas indisponíveis: configure o Firebase em <code>firebase-config.js</code>.</p>'
+        + '</div>';
+    }
+    if (figmaNote) figmaNote.textContent = 'A galeria de links do Figma usa o Firestore e precisa da configuração do Firebase.';
+    return;
+  }
+
+  const seq = ++figmaLoadSeq;
+  try {
+    const snap = await db.collection(FIGMA_COLLECTION).where('blockNum', '==', blockNum).get();
+    if (seq !== figmaLoadSeq) return;
+
+    const items = [];
+    snap.forEach((doc) => {
+      const d = doc.data() || {};
+      const url = normalizeFigmaUrl(d.url);
+      if (!url) return;
+      items.push({
+        id: doc.id,
+        playerName: String(d.playerName || '').trim(),
+        url,
+        votes: Math.max(0, Number(d.votes || 0)),
+        createdAtMs: d.createdAt && typeof d.createdAt.toMillis === 'function' ? d.createdAt.toMillis() : Number.MAX_SAFE_INTEGER,
+      });
+    });
+    items.sort((a, b) => (b.votes - a.votes) || (a.createdAtMs - b.createdAtMs));
+    figmaCache[blockNum] = items;
+    renderFigmaSubmissions(blockNum, items);
+
+    if (figmaPlayerName && !figmaPlayerName.value) figmaPlayerName.value = getPlayerName();
+    const own = getOwnSubmission(blockNum);
+    if (figmaLinkInput) figmaLinkInput.value = own ? own.url : '';
+  } catch (e) {
+    console.error('[figma] load error', e);
+    if (figmaList) {
+      figmaList.innerHTML = '<div class="figma-empty">'
+        + '<i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>'
+        + '<p>Não foi possível carregar as entregas.</p>'
+        + '</div>';
+    }
+    if (figmaNote) {
+      figmaNote.textContent = 'Erro: ' + (e.message || e) + ' (confira as regras do Firestore para ' + FIGMA_COLLECTION + ').';
+    }
+  }
+}
+
+async function handleFigmaSubmission(blockNum, nameInput, urlInput, noteEl, buttonEl) {
+  blockNum = Number(blockNum) || 1;
+  const name = setPlayerName(nameInput ? nameInput.value : getPlayerName());
+  refreshNameUI();
+  const setNote = (msg, ok) => {
+    if (!noteEl) return;
+    noteEl.textContent = msg;
+    noteEl.className = 'figma-submit-note ' + (ok ? 'ok' : 'err');
+  };
+
+  if (name.length < 2) { setNote('Digite um nome com pelo menos 2 caracteres.', false); return; }
+  const url = normalizeFigmaUrl(urlInput ? urlInput.value : '');
+  if (!url) { setNote('Cole um link válido do Figma (https://www.figma.com/...).', false); return; }
+
+  const db = getDb();
+  if (!db) { setNote('Recurso indisponível: configure o Firebase em firebase-config.js.', false); return; }
+
+  if (buttonEl) {
+    buttonEl.disabled = true;
+    buttonEl.dataset.label = buttonEl.innerHTML;
+    buttonEl.innerHTML = '<i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Salvando...';
+  }
+
+  try {
+    if (!figmaCache[blockNum]) await loadFigmaSubmissions(blockNum);
+    const own = getOwnSubmission(blockNum, name);
+    if (own) {
+      await db.collection(FIGMA_COLLECTION).doc(own.id).update({ url });
+    } else {
+      await db.collection(FIGMA_COLLECTION).add({
+        playerName: name,
+        blockNum,
+        url,
+        votes: 0,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+      });
+    }
+
+    const bs = ensureBlockState('figma', blockNum);
+    bs.figmaSubmitted = true;
+    bs.figmaUrl = url;
+    bs.figmaSubmittedAt = getElapsedMs(bs);
+    saveState();
+
+    if (nameInput) nameInput.value = name;
+    if (urlInput) urlInput.value = url;
+
+    const successMsg = own
+      ? 'Link atualizado na galeria do bloco!'
+      : 'Link enviado! Ele já aparece na galeria do bloco.';
+    showToast('Entrega do Figma salva!');
+
+    await loadFigmaSubmissions(blockNum);
+    renderBlocksScreen();
+    if (state.lang === 'figma' && state.activeBlock === blockNum && !screenWorkspace.hidden) {
+      renderFigmaWorkspace(blockNum);
+    }
+    updateGlobalProgress();
+    setNote(successMsg, true);
+    if (noteEl !== designSubmitNote && designSubmitNote && !designWorkspace.hidden) {
+      designSubmitNote.textContent = successMsg;
+      designSubmitNote.className = 'figma-submit-note ok';
+    }
+  } catch (e) {
+    console.error('[figma] save error', e);
+    setNote('Não foi possível salvar: ' + (e.message || e) + '. Confira as regras do Firestore.', false);
+  } finally {
+    if (buttonEl) {
+      buttonEl.disabled = false;
+      buttonEl.innerHTML = buttonEl.dataset.label || 'Salvar link';
+    }
+  }
+}
+
+async function voteFigmaSubmission(blockNum, docId, buttonEl) {
+  const item = (figmaCache[blockNum] || []).find((s) => s.id === docId);
+  const myKey = normalizePlayerKey(getPlayerName());
+  if (myKey && item && normalizePlayerKey(item.playerName) === myKey) {
+    showToast('Você não pode votar no próprio link.');
+    return;
+  }
+  if (hasVoted(docId)) {
+    showToast('Você já votou neste link.');
+    return;
+  }
+
+  const db = getDb();
+  if (!db) { showToast('Votação indisponível: configure o Firebase.'); return; }
+
+  if (buttonEl) {
+    buttonEl.disabled = true;
+    buttonEl.classList.add('is-loading');
+  }
+  try {
+    const ref = db.collection(FIGMA_COLLECTION).doc(docId);
+    await db.runTransaction(async (tx) => {
+      const snap = await tx.get(ref);
+      if (!snap.exists) throw new Error('Link não encontrado.');
+      const votes = Number((snap.data() || {}).votes || 0);
+      tx.update(ref, { votes: votes + 1 });
+    });
+    markVoted(docId);
+    showToast('Voto de validação registrado!');
+    await loadFigmaSubmissions(blockNum);
+  } catch (e) {
+    console.error('[figma] vote error', e);
+    showToast('Não foi possível votar: ' + (e.message || e));
+    if (buttonEl) {
+      buttonEl.disabled = false;
+      buttonEl.classList.remove('is-loading');
+    }
+  }
 }
 
 function showFinishScreen(timedOut) {
   const bs = getActiveBlockState();
   if (!bs) return;
+  const isDesign = bs.lang === 'figma';
   const solved = blockSolvedCount(bs);
   const total = blockTotalCount(bs.lang, bs.block);
   const elapsed = bs.elapsedMs || getElapsedMs(bs);
-  const remaining = Math.max(0, DURATION_MS - elapsed);
+  const remaining = Math.max(0, getDurationMs(bs.lang) - elapsed);
   const blockMeta = getBlocks(bs.lang).find((b) => b.block === bs.block);
+  const minutes = Math.round(getDurationMs(bs.lang) / 60000);
 
   finishEyebrow.textContent = 'Bloco ' + bs.block + ' · ' + (TRACKS[bs.lang] ? TRACKS[bs.lang].label : bs.lang);
 
-  if (timedOut) {
-    finishTitle.textContent = 'Tempo encerrado';
-    finishLead.textContent = 'O cronômetro de 1 hora deste bloco chegou ao fim. Você pode rever suas respostas ou voltar para escolher outro bloco.';
-  } else if (solved === total) {
-    finishTitle.textContent = 'Bloco concluído!';
-    finishLead.textContent = 'Você resolveu todos os desafios do bloco "' + (blockMeta ? blockMeta.title : bs.block) + '". Confira seu desempenho.';
+  if (isDesign) {
+    const delivered = !!bs.figmaSubmitted;
+    if (timedOut) {
+      finishTitle.textContent = 'Tempo encerrado';
+      finishLead.textContent = 'O cronômetro de ' + minutes + ' minutos deste bloco de design chegou ao fim. Você ainda pode enviar ou revisar o link do Figma.';
+    } else if (delivered) {
+      finishTitle.textContent = 'Entrega registrada!';
+      finishLead.textContent = 'Seu protótipo do bloco "' + (blockMeta ? blockMeta.title : bs.block) + '" está na galeria e já pode receber votos de validação.';
+    } else {
+      finishTitle.textContent = 'Sessão de design encerrada';
+      finishLead.textContent = 'Você encerrou o bloco "' + (blockMeta ? blockMeta.title : bs.block) + '" sem enviar o link do Figma. Volte ao briefing para enviar sua entrega.';
+    }
+    if (finishSolvedLabel) finishSolvedLabel.textContent = 'Entrega do Figma';
+    finishSolved.textContent = delivered ? 'Enviada' : 'Pendente';
   } else {
-    finishTitle.textContent = 'Sessão do bloco';
-    finishLead.textContent = 'Confira seu desempenho neste bloco.';
+    if (timedOut) {
+      finishTitle.textContent = 'Tempo encerrado';
+      finishLead.textContent = 'O cronômetro de ' + minutes + ' minutos deste bloco chegou ao fim. Você pode rever suas respostas ou voltar para escolher outro bloco.';
+    } else if (solved === total) {
+      finishTitle.textContent = 'Bloco concluído!';
+      finishLead.textContent = 'Você resolveu todos os desafios do bloco "' + (blockMeta ? blockMeta.title : bs.block) + '". Confira seu desempenho.';
+    } else {
+      finishTitle.textContent = 'Sessão do bloco';
+      finishLead.textContent = 'Confira seu desempenho neste bloco.';
+    }
+    if (finishSolvedLabel) finishSolvedLabel.textContent = 'Desafios resolvidos';
+    finishSolved.textContent = solved + '/' + total;
   }
 
-  finishSolved.textContent = solved + '/' + total;
   finishTime.textContent = formatMsLong(elapsed);
   finishRemaining.textContent = formatMsLong(remaining);
+
+  if (finishSaveBox) finishSaveBox.hidden = isDesign;
+  if (btnFinishReview) {
+    btnFinishReview.innerHTML = isDesign
+      ? '<i class="fa-solid fa-file-lines" aria-hidden="true"></i> Rever briefing'
+      : '<i class="fa-solid fa-eye" aria-hidden="true"></i> Rever desafios';
+  }
+
   refreshNameUI();
-  if (saveResultNote) {
+  if (saveResultNote && !isDesign) {
     if (isFirebaseConfigured()) {
       saveResultNote.textContent = 'Informe seu nome para salvar seu tempo neste bloco.';
     } else {
@@ -1411,7 +2065,7 @@ function showFinishScreen(timedOut) {
     }
     saveResultNote.className = 'finish-save-note';
   }
-  if (btnSaveResult) { btnSaveResult.disabled = false; btnSaveResult.textContent = 'Salvar resultado'; }
+  if (btnSaveResult && !isDesign) { btnSaveResult.disabled = false; btnSaveResult.textContent = 'Salvar resultado'; }
   showScreen('finish');
 }
 
@@ -1443,8 +2097,12 @@ function goBlocks() {
   showScreen('blocks');
   updateTimerDisplay();
   updateGlobalProgress();
-  if (rankingBlockSelect) rankingBlockSelect.value = '1';
-  loadRanking();
+  if (state.lang === 'figma') {
+    loadFigmaSubmissions(Number(figmaBlockSelect ? figmaBlockSelect.value : 1) || 1);
+  } else {
+    if (rankingBlockSelect) rankingBlockSelect.value = '1';
+    loadRanking();
+  }
 }
 
 // ==================== EVENTS ====================
@@ -1454,15 +2112,29 @@ function selectLanguage(lang) {
   renderBlocksScreen();
   showScreen('blocks');
   updateGlobalProgress();
-  if (rankingBlockSelect) rankingBlockSelect.value = String(state.activeBlock || 1);
-  loadRanking();
+  if (lang === 'figma') {
+    if (figmaBlockSelect) figmaBlockSelect.value = '1';
+    loadFigmaSubmissions(1);
+  } else {
+    if (rankingBlockSelect) rankingBlockSelect.value = String(state.activeBlock || 1);
+    loadRanking();
+  }
 }
 
 chooseJs.addEventListener('click', () => selectLanguage('javascript'));
 choosePy.addEventListener('click', () => selectLanguage('python'));
+if (chooseFigma) chooseFigma.addEventListener('click', () => selectLanguage('figma'));
 
 btnBackHome.addEventListener('click', goHome);
 btnBackBlocks.addEventListener('click', goBlocks);
+if (btnResetBlock) {
+  btnResetBlock.addEventListener('click', () => {
+    const bs = getActiveBlockState();
+    if (!bs) return;
+    if (bs.finished) openFinishedBlockModal(bs.lang, bs.block);
+    else openActiveBlockModal(bs.lang, bs.block);
+  });
+}
 
 modalCancel.addEventListener('click', closeModal);
 modalOverlay.addEventListener('click', (e) => {
@@ -1472,17 +2144,26 @@ modalOverlay.addEventListener('click', (e) => {
 modalConfirm.addEventListener('click', () => {
   const action = modalConfirm.dataset.action;
   const payload = pendingAction;
-  closeModal();
   if (action === 'start-block' && payload && payload.type === 'start-block') {
+    const name = String(modalPlayerName ? modalPlayerName.value : '').trim();
+    if (name.length < 2) {
+      if (modalNameNote) {
+        modalNameNote.textContent = 'Digite seu nome (mínimo 2 caracteres) para iniciar o bloco.';
+        modalNameNote.className = 'modal-field-note err';
+      }
+      if (modalPlayerName) { modalPlayerName.classList.add('input-error'); modalPlayerName.focus(); }
+      return;
+    }
+    setPlayerName(name);
+    closeModal();
     startBlock(payload.lang, payload.blockNum);
-  } else if (action === 'review-block' && payload && payload.type === 'review-block') {
+    return;
+  }
+  closeModal();
+  if (action === 'review-block' && payload && payload.type === 'review-block') {
     enterWorkspace(payload.lang, payload.blockNum);
-  } else if (action === 'go-js') {
-    state.lang = 'javascript';
-    saveState();
-    renderBlocksScreen();
-    showScreen('blocks');
-    updateGlobalProgress();
+  } else if (action === 'resume-block' && payload && payload.type === 'resume-block') {
+    enterWorkspace(payload.lang, payload.blockNum);
   }
 });
 
@@ -1544,6 +2225,11 @@ btnNext.addEventListener('click', () => {
 });
 
 btnFinishReview.addEventListener('click', () => {
+  const bs = getActiveBlockState();
+  if (bs && bs.lang === 'figma') {
+    enterWorkspace('figma', bs.block);
+    return;
+  }
   showScreen('workspace');
   renderNav();
   renderChallenge();
@@ -1556,14 +2242,48 @@ btnFinishHome.addEventListener('click', () => { goHome(); });
 
 if (btnRefreshRanking) btnRefreshRanking.addEventListener('click', loadRanking);
 if (rankingBlockSelect) rankingBlockSelect.addEventListener('change', loadRanking);
+if (figmaBlockSelect) {
+  figmaBlockSelect.addEventListener('change', () => {
+    loadFigmaSubmissions(Number(figmaBlockSelect.value) || 1);
+  });
+}
+if (btnRefreshFigma) {
+  btnRefreshFigma.addEventListener('click', () => {
+    loadFigmaSubmissions(Number(figmaBlockSelect ? figmaBlockSelect.value : 1) || 1);
+  });
+}
+if (figmaSubmitForm) {
+  figmaSubmitForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const blockNum = Number(figmaBlockSelect ? figmaBlockSelect.value : 1) || 1;
+    const btn = figmaSubmitForm.querySelector('button[type="submit"]');
+    handleFigmaSubmission(blockNum, figmaPlayerName, figmaLinkInput, figmaSubmitNote, btn);
+  });
+}
+if (designSubmitForm) {
+  designSubmitForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const blockNum = state.activeBlock || 1;
+    const btn = designSubmitForm.querySelector('button[type="submit"]');
+    handleFigmaSubmission(blockNum, designPlayerName, designLinkInput, designSubmitNote, btn);
+  });
+}
+if (btnDesignGallery) btnDesignGallery.addEventListener('click', () => { goBlocks(); });
+if (btnDesignFinish) {
+  btnDesignFinish.addEventListener('click', () => {
+    const bs = getActiveBlockState();
+    if (!bs) return;
+    bs.finished = true;
+    bs.timedOut = false;
+    bs.finishTime = Date.now();
+    bs.elapsedMs = getElapsedMs(bs);
+    saveState();
+    stopTimer();
+    updateTimerDisplay();
+    showFinishScreen(false);
+  });
+}
 if (btnSaveResult) btnSaveResult.addEventListener('click', saveBlockResult);
-if (namePill) namePill.addEventListener('click', () => {
-  const current = getPlayerName();
-  const next = window.prompt('Digite seu nome para o ranking:', current);
-  if (next === null) return;
-  setPlayerName(next);
-  refreshNameUI();
-});
 if (playerNameInput) playerNameInput.addEventListener('input', () => {
   if (saveResultNote) { saveResultNote.textContent = 'Informe seu nome para salvar seu tempo neste bloco.'; saveResultNote.className = 'finish-save-note'; }
   if (btnSaveResult) { btnSaveResult.disabled = false; btnSaveResult.textContent = 'Salvar resultado'; }
@@ -1620,8 +2340,8 @@ function setPlayerName(name) {
 
 function refreshNameUI() {
   const name = getPlayerName();
-  if (namePillValue) namePillValue.textContent = name || 'Definir nome';
   if (playerNameInput && !playerNameInput.value) playerNameInput.value = name;
+  if (modalPlayerName && !modalPlayerName.value) modalPlayerName.value = name;
 }
 
 let _db = null;
@@ -1841,7 +2561,7 @@ function init() {
     const bs = getActiveBlockState();
     if (bs && bs.started && !bs.finished) {
       if (getRemainingMs(bs) <= 0) {
-        bs.elapsedMs = DURATION_MS;
+        bs.elapsedMs = getDurationMs(bs.lang);
         bs.finished = true;
         bs.timedOut = true;
         saveState();
@@ -1868,7 +2588,10 @@ function init() {
 
   updateTimerDisplay();
   updateGlobalProgress();
-  if (state.lang) {
+  if (state.lang === 'figma') {
+    if (figmaBlockSelect) figmaBlockSelect.value = String(state.activeBlock || 1);
+    loadFigmaSubmissions(Number(figmaBlockSelect ? figmaBlockSelect.value : 1) || 1);
+  } else if (state.lang) {
     if (rankingBlockSelect) rankingBlockSelect.value = String(state.activeBlock || 1);
     loadRanking();
   }
