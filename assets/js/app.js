@@ -1,4 +1,4 @@
-﻿// ==================== DATA ====================
+// ==================== DATA ====================
 const TRACKS = {
   javascript: {
     label: 'JavaScript',
@@ -20,6 +20,13 @@ const TRACKS = {
     fileLabel: 'Figma',
     editorPlaceholder: '',
     commentPrefix: '',
+  },
+  sql: {
+    label: 'MySQL',
+    short: 'SQL',
+    fileLabel: 'SQL',
+    editorPlaceholder: '-- Escreva sua query/DDL aqui',
+    commentPrefix: '--',
   }
 };
 
@@ -659,7 +666,89 @@ function getFigmaBlock(blockNum) {
   return FIGMA_BLOCKS.find((b) => b.block === Number(blockNum)) || null;
 }
 
+// ==================== SQL / MYSQL TRACK ====================
+const SQL_CHALLENGES = [
+  { id:'1.1', block:1, blockTitle:'Normalização e Estruturação Base do Almoxarifado', blockLevel:'Iniciante', blockScenario:'O sistema legado do almoxarifado armazenava todos os dados de produtos, setores e responsáveis em uma única planilha desorganizada, gerando redundância e inconsistências. Você precisa normalizar essa estrutura e criar as tabelas iniciais no MySQL.', blockFocus:'Normalização (1FN, 2FN e 3FN) e DDL (CREATE TABLE, PK/FK).', time:'20 min', title:'Análise e Normalização', kind:'sql', description:'Observe a tabela não normalizada: Estoque_Geral(id_produto, nome_produto, categoria, id_setor, nome_setor, corredor_setor, responsavel_setor, qtd_atual). Aplique as regras até a 3FN e escreva o esquema relacional resultante, identificando PKs e FKs.', deliverable:'Esquema relacional em texto/SQL comentado (tabelas, colunas, PK e FK).', example:'Exemplo de notação:\nSetores(id_setor PK, nome_setor, corredor_setor, responsavel_setor)\nProdutos(id_produto PK, nome_produto, categoria, qtd_atual, id_setor FK -> Setores.id_setor)', expected:'', starterCode:`-- Tabela não normalizada:
+-- Estoque_Geral(id_produto, nome_produto, categoria, id_setor, nome_setor, corredor_setor, responsavel_setor, qtd_atual)
+
+-- Aplique 1FN, 2FN e 3FN e escreva o esquema relacional resultante.
+-- Indique as PKs e FKs (use CREATE TABLE ou notação textual).
+
+-- Escreva sua resposta abaixo:
+
+`, checks:[
+    {name:'Define a tabela/entidade Setores', patterns:['setores']},
+    {name:'Define a tabela/entidade Produtos', patterns:['produtos']},
+    {name:'Indica chave primária (PK)', patterns:['primary key|pk']},
+    {name:'Indica relacionamento por FK/referência', patterns:['foreign key|references|fk|referenc']},
+    {name:'Remove redundância do setor em Produtos (3FN)', patterns:['nome_setor','corredor_setor','responsavel_setor'], mode:'absentInProdutos'}
+  ]},
+  { id:'1.2', block:1, blockTitle:'Normalização e Estruturação Base do Almoxarifado', blockLevel:'Iniciante', blockScenario:'O sistema legado do almoxarifado armazenava todos os dados de produtos, setores e responsáveis em uma única planilha desorganizada, gerando redundância e inconsistências. Você precisa normalizar essa estrutura e criar as tabelas iniciais no MySQL.', blockFocus:'Normalização (1FN, 2FN e 3FN) e DDL (CREATE TABLE, PK/FK).', time:'20 min', title:'Criação das Estruturas Base via DDL', kind:'sql', description:'Escreva os comandos SQL (CREATE TABLE) para criar as tabelas normalizadas Setores e Produtos, garantindo o relacionamento 1:N (um setor possui vários produtos). Defina tipos de dados adequados (INT, VARCHAR, DECIMAL), AUTO_INCREMENT e NOT NULL.', deliverable:'Dois comandos CREATE TABLE válidos com PK, FK e tipos adequados.', example:'Dica: INT AUTO_INCREMENT PRIMARY KEY, VARCHAR(...), DECIMAL(10,2), NOT NULL e FOREIGN KEY.', expected:'CREATE TABLE', starterCode:`-- Crie as tabelas Setores e Produtos (1:N)\n\nCREATE TABLE Setores (\n  id_setor INT AUTO_INCREMENT PRIMARY KEY,\n  nome_setor VARCHAR(100) NOT NULL,\n  corredor_setor VARCHAR(50) NOT NULL,\n  responsavel_setor VARCHAR(100) NOT NULL\n);\n\nCREATE TABLE Produtos (\n  id_produto INT AUTO_INCREMENT PRIMARY KEY,\n  nome_produto VARCHAR(120) NOT NULL,\n  categoria VARCHAR(80) NOT NULL,\n  qtd_atual INT NOT NULL,\n  preco_unitario DECIMAL(10,2) NOT NULL,\n  id_setor INT NOT NULL,\n  -- adicione a FK\n);\n`, checks:[
+    {name:'Cria tabela Setores', patterns:['create table','setores']},
+    {name:'Cria tabela Produtos', patterns:['create table','produtos']},
+    {name:'Usa PK com AUTO_INCREMENT', patterns:['primary key','auto_increment']},
+    {name:'Usa tipos e NOT NULL', patterns:['int','varchar','not null']},
+    {name:'Cria FK de Produtos para Setores', patterns:['foreign key','references','setores','id_setor']}
+  ]},
+  { id:'1.3', block:1, blockTitle:'Normalização e Estruturação Base do Almoxarifado', blockLevel:'Iniciante', blockScenario:'O sistema legado do almoxarifado armazenava todos os dados de produtos, setores e responsáveis em uma única planilha desorganizada, gerando redundância e inconsistências. Você precisa normalizar essa estrutura e criar as tabelas iniciais no MySQL.', blockFocus:'Normalização (1FN, 2FN e 3FN) e DDL (CREATE TABLE, PK/FK).', time:'20 min', title:'Relacionamento 1:1 de Ficha Técnica', kind:'sql', description:'Crie a tabela Fichas_Seguranca com relacionamento 1:1 com Produtos (FK UNIQUE), contendo id_ficha, id_produto, nivel_toxicidade e instrucoes_manuseio.', deliverable:'CREATE TABLE de Fichas_Seguranca com FK UNIQUE para Produtos.', example:'Dica: id_produto INT NOT NULL UNIQUE, FOREIGN KEY (id_produto) REFERENCES Produtos(id_produto).', expected:'CREATE TABLE', starterCode:`CREATE TABLE Fichas_Seguranca (\n  id_ficha INT AUTO_INCREMENT PRIMARY KEY,\n  id_produto INT NOT NULL UNIQUE,\n  nivel_toxicidade VARCHAR(50) NOT NULL,\n  instrucoes_manuseio TEXT NOT NULL,\n  -- FK para Produtos\n);\n`, checks:[
+    {name:'Cria tabela Fichas_Seguranca', patterns:['create table','fichas_seguranca']},
+    {name:'Contém campos exigidos', patterns:['id_ficha','id_produto','nivel_toxicidade','instrucoes_manuseio']},
+    {name:'Referencia Produtos por FK', patterns:['foreign key','references','produtos']},
+    {name:'Garante 1:1 com UNIQUE no id_produto', patterns:['unique','id_produto']}
+  ]},
+  { id:'2.1', block:2, blockTitle:'População, Atualização e Integridade de Dados', blockLevel:'Intermediário', blockScenario:'Com as tabelas estruturadas, a equipe de inventário precisa cadastrar os primeiros lotes de insumos, corrigir divergências e remover registros obsoletos sem quebrar a integridade do banco.', blockFocus:'DML (INSERT, UPDATE, DELETE) e integridade referencial.', time:'20 min', title:'Carga Inicial de Dados via DML', kind:'sql', description:'Escreva INSERT INTO para cadastrar 3 setores (ex.: "Ferramentas", "EPIs", "Químicos"), pelo menos 6 produtos distribuídos entre esses setores, e 2 fichas de segurança vinculadas aos produtos químicos.', deliverable:'INSERTs para Setores (3), Produtos (6+) e Fichas_Seguranca (2).', example:"INSERT INTO Setores (nome_setor, corredor_setor, responsavel_setor) VALUES ('EPIs','B','Maria');", expected:'INSERT INTO', starterCode:`INSERT INTO Setores (nome_setor, corredor_setor, responsavel_setor) VALUES\n  ('Ferramentas', 'A', 'Carlos'),\n  ('EPIs', 'B', 'Maria'),\n  ('Químicos', 'C', 'Joana');\n\n-- Insira pelo menos 6 produtos\n\n-- Insira 2 fichas de segurança vinculadas a produtos químicos\n`, checks:[
+    {name:'Insere setores', patterns:['insert into','setores']},
+    {name:'Inclui os 3 setores do cenário', patterns:['ferramentas','epis','químicos|quimicos']},
+    {name:'Insere produtos', patterns:['insert into','produtos']},
+    {name:'Insere fichas de segurança', patterns:['insert into','fichas_seguranca']}
+  ]},
+  { id:'2.2', block:2, blockTitle:'População, Atualização e Integridade de Dados', blockLevel:'Intermediário', blockScenario:'Com as tabelas estruturadas, a equipe de inventário precisa cadastrar os primeiros lotes de insumos, corrigir divergências e remover registros obsoletos sem quebrar a integridade do banco.', blockFocus:'DML (INSERT, UPDATE, DELETE) e integridade referencial.', time:'20 min', title:'Ajuste de Inventário e Preços', kind:'sql', description:'A auditoria identificou que todos os produtos do setor de "EPIs" sofreram reajuste de 10% no preço unitário, e um produto específico teve sua quantidade atual corrigida para 0 (ruptura). Escreva os UPDATEs com WHERE seguro.', deliverable:'Dois comandos UPDATE com WHERE.', example:"UPDATE Produtos SET preco_unitario = preco_unitario * 1.10 WHERE id_setor = (SELECT id_setor FROM Setores WHERE nome_setor = 'EPIs');", expected:'UPDATE', starterCode:`-- Reajuste de +10% para produtos do setor EPIs\nUPDATE Produtos\nSET preco_unitario = preco_unitario * 1.10\nWHERE ...;\n\n-- Corrigir quantidade de um produto específico para 0\nUPDATE Produtos\nSET qtd_atual = 0\nWHERE ...;\n`, checks:[
+    {name:'Usa UPDATE em Produtos', patterns:['update','produtos']},
+    {name:'Aplica reajuste de 10%', patterns:['1.10|1.1|0.10|* 1']},
+    {name:'Filtra setor EPIs com WHERE', patterns:['where','epis']},
+    {name:'Corrige quantidade para 0', patterns:['qtd_atual','= 0','where']}
+  ]},
+  { id:'2.3', block:2, blockTitle:'População, Atualização e Integridade de Dados', blockLevel:'Intermediário', blockScenario:'Com as tabelas estruturadas, a equipe de inventário precisa cadastrar os primeiros lotes de insumos, corrigir divergências e remover registros obsoletos sem quebrar a integridade do banco.', blockFocus:'DML (INSERT, UPDATE, DELETE) e integridade referencial.', time:'20 min', title:'Exclusão Controlada', kind:'sql', description:'Escreva um DELETE para remover um produto descontinuado. Em seguida, explique/demonstre o que acontece ao tentar excluir um Setor que ainda possui produtos vinculados e como configurar ON DELETE RESTRICT ou CASCADE.', deliverable:'DELETE seguro + explicação/demonstração de ON DELETE RESTRICT/CASCADE.', example:"DELETE FROM Produtos WHERE id_produto = 10;\n-- RESTRICT impede exclusão com filhos; CASCADE remove dependentes.", expected:'DELETE', starterCode:`-- Remover produto descontinuado\nDELETE FROM Produtos\nWHERE id_produto = ...;\n\n-- Explique/demonstre comportamento ao excluir Setor com produtos vinculados\n-- Ex.: ON DELETE RESTRICT / ON DELETE CASCADE\n`, checks:[
+    {name:'Remove produto com DELETE + WHERE', patterns:['delete','from','produtos','where']},
+    {name:'Trata integridade referencial', patterns:['on delete','restrict|cascade']},
+    {name:'Menciona impacto em setor com produtos vinculados', patterns:['setor','produto|vinculad|filh']}
+  ]},
+  { id:'3.1', block:3, blockTitle:'Compras, Fornecedores e Relacionamento N:M', blockLevel:'Intermediário', blockScenario:'O departamento de compras precisa registrar pedidos de reposição junto a múltiplos fornecedores. Um mesmo pedido pode conter vários insumos e um insumo pode aparecer em vários pedidos.', blockFocus:'Relacionamento N:M, tabelas associativas, DDL e DML avançado.', time:'20 min', title:'Modelagem de Pedidos e Fornecedores', kind:'sql', description:'Crie via DDL as tabelas Fornecedores (id_fornecedor, razao_social, cnpj) e Pedidos_Compra (id_pedido, id_fornecedor, data_pedido, status), estabelecendo o relacionamento 1:N.', deliverable:'CREATE TABLE de Fornecedores e Pedidos_Compra com FK.', example:'Pedidos_Compra.id_fornecedor referencia Fornecedores.id_fornecedor.', expected:'CREATE TABLE', starterCode:`CREATE TABLE Fornecedores (\n  id_fornecedor INT AUTO_INCREMENT PRIMARY KEY,\n  razao_social VARCHAR(150) NOT NULL,\n  cnpj VARCHAR(18) NOT NULL\n);\n\nCREATE TABLE Pedidos_Compra (\n  id_pedido INT AUTO_INCREMENT PRIMARY KEY,\n  id_fornecedor INT NOT NULL,\n  data_pedido DATE NOT NULL,\n  status VARCHAR(30) NOT NULL,\n  -- FK\n);\n`, checks:[
+    {name:'Cria tabela Fornecedores', patterns:['create table','fornecedores','cnpj','razao_social']},
+    {name:'Cria tabela Pedidos_Compra', patterns:['create table','pedidos_compra','status','data_pedido']},
+    {name:'Relaciona pedido ao fornecedor (FK)', patterns:['foreign key','references','fornecedores','id_fornecedor']}
+  ]},
+  { id:'3.2', block:3, blockTitle:'Compras, Fornecedores e Relacionamento N:M', blockLevel:'Intermediário', blockScenario:'O departamento de compras precisa registrar pedidos de reposição junto a múltiplos fornecedores. Um mesmo pedido pode conter vários insumos e um insumo pode aparecer em vários pedidos.', blockFocus:'Relacionamento N:M, tabelas associativas, DDL e DML avançado.', time:'20 min', title:'Tabela Associativa N:M', kind:'sql', description:'Crie a tabela associativa Itens_Pedido para resolver o N:M entre Pedidos_Compra e Produtos, com PK composta (id_pedido, id_produto) e atributos quantidade_pedida e preco_negociado.', deliverable:'CREATE TABLE Itens_Pedido com PK composta e duas FKs.', example:'PRIMARY KEY (id_pedido, id_produto)', expected:'CREATE TABLE', starterCode:`CREATE TABLE Itens_Pedido (\n  id_pedido INT NOT NULL,\n  id_produto INT NOT NULL,\n  quantidade_pedida INT NOT NULL,\n  preco_negociado DECIMAL(10,2) NOT NULL,\n  -- PK composta e FKs\n);\n`, checks:[
+    {name:'Cria tabela Itens_Pedido', patterns:['create table','itens_pedido']},
+    {name:'Define PK composta', patterns:['primary key','id_pedido','id_produto']},
+    {name:'Possui quantidade e preço negociado', patterns:['quantidade_pedida','preco_negociado']},
+    {name:'Cria FKs para pedidos e produtos', patterns:['foreign key','pedidos_compra','produtos','references']}
+  ]},
+  { id:'3.3', block:3, blockTitle:'Compras, Fornecedores e Relacionamento N:M', blockLevel:'Intermediário', blockScenario:'O departamento de compras precisa registrar pedidos de reposição junto a múltiplos fornecedores. Um mesmo pedido pode conter vários insumos e um insumo pode aparecer em vários pedidos.', blockFocus:'Relacionamento N:M, tabelas associativas, DDL e DML avançado.', time:'20 min', title:'Registro de Pedido Completo', kind:'sql', description:'Use INSERT para cadastrar 2 fornecedores, 2 pedidos de compra (status "Pendente" e "Entregue") e popular Itens_Pedido com pelo menos 3 itens por pedido.', deliverable:'INSERTs para fornecedores, pedidos e itens (3+ por pedido).', example:"INSERT INTO Pedidos_Compra (...) VALUES (..., 'Pendente');", expected:'INSERT INTO', starterCode:`-- 2 fornecedores\nINSERT INTO Fornecedores (razao_social, cnpj) VALUES\n  ('Fornecedor Alfa LTDA', '00.000.000/0001-00'),\n  ('Fornecedor Beta LTDA', '11.111.111/0001-11');\n\n-- 2 pedidos (Pendente e Entregue)\n\n-- 3+ itens por pedido\n`, checks:[
+    {name:'Insere fornecedores', patterns:['insert into','fornecedores','cnpj']},
+    {name:'Insere pedidos com status diferentes', patterns:['insert into','pedidos_compra','pendente','entregue']},
+    {name:'Insere itens do pedido', patterns:['insert into','itens_pedido','quantidade_pedida','preco_negociado']}
+  ]},
+  { id:'4.1', block:4, blockTitle:'Auditoria, Rastreamento e Relatórios Analíticos', blockLevel:'Avançado', blockScenario:'O gerente de logística precisa extrair relatórios gerenciais para auditar atrasos, calcular valor financeiro das ordens de compra e identificar produtos sem movimentação.', blockFocus:'DQL (SELECT, INNER JOIN, LEFT JOIN, GROUP BY, HAVING, agregação).', time:'20 min', title:'Relatório de Rastreamento de Pedidos', kind:'sql', description:'Escreva uma consulta com INNER JOIN exibindo id_pedido, data_pedido, status, nome do fornecedor e nomes dos produtos, filtrando apenas pedidos com status diferente de "Entregue".', deliverable:'SELECT com INNER JOINs e filtro de status != Entregue.', example:"WHERE p.status <> 'Entregue'", expected:'SELECT', starterCode:`SELECT\n  p.id_pedido,\n  p.data_pedido,\n  p.status,\n  f.razao_social AS fornecedor,\n  pr.nome_produto\nFROM Pedidos_Compra p\n-- INNER JOINs\nWHERE ...;\n`, checks:[
+    {name:'Seleciona colunas pedidas', patterns:['select','id_pedido','data_pedido','status']},
+    {name:'Faz JOIN com fornecedores e itens/produtos', patterns:['join','fornecedores','itens_pedido|produtos']},
+    {name:'Filtra pedidos não entregues', patterns:['where','entregue','<>|!=|not']}
+  ]},
+  { id:'4.2', block:4, blockTitle:'Auditoria, Rastreamento e Relatórios Analíticos', blockLevel:'Avançado', blockScenario:'O gerente de logística precisa extrair relatórios gerenciais para auditar atrasos, calcular valor financeiro das ordens de compra e identificar produtos sem movimentação.', blockFocus:'DQL (SELECT, INNER JOIN, LEFT JOIN, GROUP BY, HAVING, agregação).', time:'20 min', title:'Consolidação Financeira por Pedido', kind:'sql', description:'Use GROUP BY e SUM() para calcular o valor total de cada pedido (quantidade_pedida * preco_negociado). Use HAVING para exibir apenas pedidos com total > 1000.00.', deliverable:'SELECT com SUM, GROUP BY e HAVING > 1000.', example:'HAVING SUM(quantidade_pedida * preco_negociado) > 1000', expected:'SELECT', starterCode:`SELECT\n  ip.id_pedido,\n  SUM(ip.quantidade_pedida * ip.preco_negociado) AS total_pedido\nFROM Itens_Pedido ip\nGROUP BY ...\nHAVING ...;\n`, checks:[
+    {name:'Calcula total com SUM(qtd * preco)', patterns:['select','sum(','quantidade_pedida','preco_negociado']},
+    {name:'Agrupa por pedido', patterns:['group by','id_pedido']},
+    {name:'Filtra total > 1000 com HAVING', patterns:['having','1000']}
+  ]},
+  { id:'4.3', block:4, blockTitle:'Auditoria, Rastreamento e Relatórios Analíticos', blockLevel:'Avançado', blockScenario:'O gerente de logística precisa extrair relatórios gerenciais para auditar atrasos, calcular valor financeiro das ordens de compra e identificar produtos sem movimentação.', blockFocus:'DQL (SELECT, INNER JOIN, LEFT JOIN, GROUP BY, HAVING, agregação).', time:'20 min', title:'Auditoria de Produtos Nunca Comprados', kind:'sql', description:'Usando LEFT JOIN entre Produtos e Itens_Pedido, liste todos os produtos que nunca foram incluídos em nenhum pedido de compra (IS NULL).', deliverable:'SELECT com LEFT JOIN e filtro IS NULL.', example:'WHERE ip.id_produto IS NULL', expected:'SELECT', starterCode:`SELECT pr.id_produto, pr.nome_produto\nFROM Produtos pr\nLEFT JOIN Itens_Pedido ip ON ip.id_produto = pr.id_produto\nWHERE ...;\n`, checks:[
+    {name:'Usa LEFT JOIN entre Produtos e Itens_Pedido', patterns:['left join','produtos','itens_pedido']},
+    {name:'Filtra registros sem correspondência (IS NULL)', patterns:['where','is null']},
+    {name:'Seleciona produtos', patterns:['select','nome_produto|id_produto|pr.']}
+  ]}
+];
+
+
 function getChallenges(lang) {
+  if (lang === 'sql') return SQL_CHALLENGES;
   return CHALLENGES_BY_LANG[lang] || [];
 }
 
@@ -683,11 +772,12 @@ function getBlockChallenges(lang, blockNum) {
 }
 // ==================== STATE ====================
 const STORAGE_KEY = 'code-arena-v4';
-const DURATION_MS = 60 * 60 * 1000; // default: 1 hour per code block
+const DURATION_MS = 90 * 60 * 1000; // default: 90 minutes per block
 const TRACK_DURATION_MS = {
-  javascript: 60 * 60 * 1000,
-  python: 60 * 60 * 1000,
-  figma: 60 * 60 * 1000, // 60 minutes per design block
+  javascript: 90 * 60 * 1000,
+  python: 90 * 60 * 1000,
+  figma: 90 * 60 * 1000, // 90 minutes per design block
+  sql: 90 * 60 * 1000, // 90 minutes per SQL block
 };
 
 function getDurationMs(lang) {
@@ -743,6 +833,7 @@ const progressText = $('progressText');
 const chooseJs = $('chooseJs');
 const choosePy = $('choosePy');
 const chooseFigma = $('chooseFigma');
+const chooseSql = $('chooseSql');
 const blocksGrid = $('blocksGrid');
 const blocksTitle = $('blocksTitle');
 const blocksLead = $('blocksLead');
@@ -938,26 +1029,39 @@ function getElapsedMs(bs) {
 }
 
 function getRemainingMs(bs) {
-  return Math.max(0, getDurationMs(bs && bs.lang) - getElapsedMs(bs));
+  return getDurationMs(bs && bs.lang) - getElapsedMs(bs);
+}
+
+function getOvertimeMs(bs) {
+  return Math.max(0, getElapsedMs(bs) - getDurationMs(bs && bs.lang));
+}
+
+function formatSignedMs(ms) {
+  const sign = ms < 0 ? '-' : '+';
+  return sign + formatMs(Math.abs(ms));
 }
 
 function updateTimerDisplay() {
   const bs = getActiveBlockState();
   if (!bs || !bs.started) {
     timerValue.textContent = formatMs(getDurationMs(state.lang || 'javascript'));
-    timerPill.classList.remove('running', 'warning', 'danger');
+    timerPill.classList.remove('running', 'warning', 'danger', 'overtime');
     timerLabel.textContent = 'Tempo do bloco';
     return;
   }
   const remaining = getRemainingMs(bs);
-  timerValue.textContent = formatMs(remaining);
-  timerPill.classList.toggle('running', bs.started && !bs.finished);
-  timerPill.classList.toggle('warning', bs.started && !bs.finished && remaining <= 10 * 60 * 1000 && remaining > 5 * 60 * 1000);
-  timerPill.classList.toggle('danger', bs.started && !bs.finished && remaining <= 5 * 60 * 1000);
-  timerLabel.textContent = bs.finished ? 'Tempo do bloco' : 'Tempo restante';
-
-  if (bs.started && !bs.finished && remaining <= 0) {
-    handleTimeUp();
+  const overtime = remaining < 0;
+  timerValue.textContent = overtime ? ('+' + formatMs(getOvertimeMs(bs))) : formatMs(remaining);
+  timerPill.classList.toggle('running', bs.started && !bs.finished && !overtime);
+  timerPill.classList.toggle('warning', bs.started && !bs.finished && !overtime && remaining <= 10 * 60 * 1000 && remaining > 5 * 60 * 1000);
+  timerPill.classList.toggle('danger', bs.started && !bs.finished && !overtime && remaining <= 5 * 60 * 1000);
+  timerPill.classList.toggle('overtime', bs.started && !bs.finished && overtime);
+  if (bs.finished) {
+    timerLabel.textContent = 'Tempo do bloco';
+  } else if (overtime) {
+    timerLabel.textContent = 'Tempo excedido';
+  } else {
+    timerLabel.textContent = 'Tempo restante';
   }
 }
 
@@ -982,16 +1086,8 @@ function stopTimer() {
 }
 
 function handleTimeUp() {
-  const bs = getActiveBlockState();
-  if (!bs || bs.finished) return;
-  bs.elapsedMs = getDurationMs(bs.lang);
-  bs.finished = true;
-  bs.timedOut = true;
-  bs.finishTime = Date.now();
-  saveState();
-  stopTimer();
+  // Tempo limite atingido: não bloqueia; cronômetro passa a contar tempo excedido.
   updateTimerDisplay();
-  showFinishScreen(true);
 }
 
 // ==================== PROGRESS ====================
@@ -1046,6 +1142,41 @@ function updateGlobalProgress() {
 // ==================== PYTHON RUNTIME (Pyodide lazy load) ====================
 let pyodideReadyPromise = null;
 let pyodideObj = null;
+let sqlJsReadyPromise = null;
+let sqlJsFactory = null;
+
+async function loadSqlJsIfNeeded() {
+  if (sqlJsFactory) return sqlJsFactory;
+  if (sqlJsReadyPromise) return sqlJsReadyPromise;
+  sqlJsReadyPromise = new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = 'https://cdn.jsdelivr.net/npm/sql.js@1.10.3/dist/sql-wasm.js';
+    script.onload = async () => {
+      try {
+        sqlJsFactory = await initSqlJs({
+          locateFile: (file) => 'https://cdn.jsdelivr.net/npm/sql.js@1.10.3/dist/' + file
+        });
+        resolve(sqlJsFactory);
+      } catch (e) { reject(e); }
+    };
+    script.onerror = () => reject(new Error('Falha ao carregar o runtime SQL (sql.js). Verifique sua conexão.'));
+    document.head.appendChild(script);
+  });
+  return sqlJsReadyPromise;
+}
+
+function preprocessSqlForSqlite(sql) {
+  let out = String(sql || '');
+  out = out.replace(/\)\s*ENGINE\s*=\s*\w+[^;]*/gi, ')');
+  out = out.replace(/DEFAULT\s+CHARSET\s*=\s*\w+/gi, '');
+  out = out.replace(/COLLATE\s*=\s*\w+/gi, '');
+  out = out.replace(/\bINT\s+AUTO_INCREMENT\s+PRIMARY\s+KEY\b/gi, 'INTEGER PRIMARY KEY AUTOINCREMENT');
+  out = out.replace(/\bINTEGER\s+AUTO_INCREMENT\s+PRIMARY\s+KEY\b/gi, 'INTEGER PRIMARY KEY AUTOINCREMENT');
+  out = out.replace(/\bAUTO_INCREMENT\b/gi, '');
+  out = out.replace(/\bUNSIGNED\b/gi, '');
+  out = out.replace(/\bENUM\s*\([^)]*\)/gi, 'TEXT');
+  return out;
+}
 
 function loadPyodideIfNeeded() {
   if (pyodideObj) return Promise.resolve(pyodideObj);
@@ -1090,13 +1221,17 @@ async function runTests() {
   cs.code = code;
   saveState();
 
-  editorStatus.textContent = lang === 'python' ? 'Carregando Python e executando...' : 'Executando...';
+  editorStatus.textContent = lang === 'python'
+    ? 'Carregando Python e executando...'
+    : (lang === 'sql' ? 'Validando resposta SQL...' : 'Executando...');
   btnRun.disabled = true;
 
   try {
     let results = [];
     if (lang === 'python') {
       results = await runPythonTests(c, code);
+    } else if (lang === 'sql') {
+      results = runSqlChecks(c, code);
     } else {
       results = runJsTests(c, code);
     }
@@ -1104,10 +1239,55 @@ async function runTests() {
     handleTestOutcome(bs, c, cs, results);
   } catch (e) {
     renderResults([{ name: 'Erro ao executar', pass: false, detail: e.message || String(e) }]);
-    editorStatus.textContent = 'Erro ao executar os testes.';
+    editorStatus.textContent = lang === 'sql' ? 'Erro ao validar a resposta.' : 'Erro ao executar os testes.';
   } finally {
     btnRun.disabled = false;
   }
+}
+
+function normalizeSqlText(text) {
+  return String(text || '')
+    .toLowerCase()
+    .replace(/--.*$/gm, ' ')
+    .replace(/\/\*[\s\S]*?\*\//g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function runSqlChecks(c, code) {
+  const raw = String(code || '');
+  const normalized = normalizeSqlText(raw);
+  if (!normalized) {
+    return [{ name: 'Resposta vazia', pass: false, detail: 'Escreva sua resposta SQL antes de validar.' }];
+  }
+  const checks = Array.isArray(c.checks) ? c.checks : [];
+  const results = [];
+  for (const check of checks) {
+    const patterns = Array.isArray(check.patterns) ? check.patterns : [];
+    let pass = false;
+    let detail = '';
+    if (check.mode === 'absentInProdutos') {
+      const produtosBlockMatch = raw.match(/produtos\s*\(([\s\S]*?)\)\s*;?/i);
+      const produtosBlock = produtosBlockMatch ? produtosBlockMatch[1].toLowerCase() : '';
+      const found = patterns.filter((p) => produtosBlock.includes(p.toLowerCase()));
+      pass = found.length === 0;
+      detail = pass ? 'Colunas de setor não aparecem dentro de Produtos.' : 'Remova de Produtos: ' + found.join(', ') + '.';
+    } else {
+      const missing = [];
+      for (const p of patterns) {
+        const alternatives = String(p).split('|').map((x) => x.trim().toLowerCase()).filter(Boolean);
+        const ok = alternatives.some((alt) => normalized.includes(alt));
+        if (!ok) missing.push(alternatives[0]);
+      }
+      pass = missing.length === 0;
+      detail = pass ? 'Critério atendido.' : 'Faltou incluir: ' + missing.join(', ') + '.';
+    }
+    results.push({ name: check.name, pass, detail });
+  }
+  if (c.expected && !normalized.includes(String(c.expected).toLowerCase())) {
+    results.unshift({ name: 'Comando principal', pass: false, detail: 'A resposta deve conter o comando esperado: ' + c.expected + '.' });
+  }
+  return results;
 }
 
 function runJsTests(c, code) {
@@ -1215,6 +1395,7 @@ function handleTestOutcome(bs, c, cs, results) {
   const passed = results.filter((r) => r.pass).length;
   const total = results.length;
   const allPassed = passed === total && total > 0;
+  const isSql = bs.lang === 'sql';
 
   if (allPassed) {
     if (!cs.solved) {
@@ -1227,22 +1408,22 @@ function handleTestOutcome(bs, c, cs, results) {
 
       if (blockSolvedCount(bs) === blockTotalCount(bs.lang, bs.block)) {
         bs.finished = true;
-        bs.timedOut = false;
+        // mantém bs.timedOut=true se o tempo limite já tinha sido excedido
         bs.finishTime = Date.now();
         bs.elapsedMs = getElapsedMs(bs);
         saveState();
         stopTimer();
         updateTimerDisplay();
         syncSolvedUI();
-        editorStatus.textContent = 'Todos os desafios do bloco foram concluídos!';
+        editorStatus.textContent = isSql ? 'Todos os desafios SQL do bloco foram concluídos!' : 'Todos os desafios do bloco foram concluídos!';
         setTimeout(() => showFinishScreen(false), 900);
         return;
       }
     }
     syncSolvedUI();
-    editorStatus.textContent = 'Todos os testes passaram.';
+    editorStatus.textContent = isSql ? 'Todos os critérios foram atendidos.' : 'Todos os testes passaram.';
   } else {
-    editorStatus.textContent = passed + ' de ' + total + ' testes passaram.';
+    editorStatus.textContent = passed + ' de ' + total + (isSql ? ' critérios atendidos.' : ' testes passaram.');
   }
 }
 
@@ -1250,8 +1431,9 @@ function renderResults(results) {
   const passed = results.filter((r) => r.pass).length;
   const total = results.length;
   const allPassed = passed === total && total > 0;
+  const isSqlResult = !!(getActiveBlockState() && getActiveBlockState().lang === 'sql');
 
-  resultsSummary.textContent = passed + '/' + total + ' testes passaram';
+  resultsSummary.textContent = passed + '/' + total + (isSqlResult ? ' critérios atendidos' : ' testes passaram');
   resultsSummary.className = 'results-summary ' + (allPassed ? 'pass' : 'fail');
 
   let html = '';
@@ -1274,15 +1456,19 @@ function renderBlocksScreen() {
   const blocks = getBlocks(lang);
   const track = TRACKS[lang];
   const isDesign = lang === 'figma';
+  const isSql = lang === 'sql';
+  const mins = Math.round(getDurationMs(lang) / 60000);
   blocksTitle.textContent = 'Blocos de ' + track.label;
 
   if (isDesign) {
-    blocksLead.textContent = 'Selecione um bloco de prototipagem. Cada bloco tem 60 minutos, um briefing de design e um espaço para enviar o link do Figma. Os links podem receber votos de validação (não contam para o ranking).';
+    blocksLead.textContent = 'Selecione um bloco de prototipagem. Cada bloco tem ' + mins + ' minutos, um briefing de design e um espaço para enviar o link do Figma. Se o tempo acabar, a contagem continua para medir o excedente. Os links podem receber votos de validação (não contam para o ranking).';
+  } else if (isSql) {
+    blocksLead.textContent = 'Selecione um bloco de Banco de Dados. Cada bloco tem 3 desafios práticos de MySQL e ' + mins + ' minutos. Se o tempo acabar, a contagem continua para medir o excedente. As respostas são validadas por checklist (e você pode usar teste real via Node.js quando disponível).';
   } else {
-    blocksLead.textContent = 'Selecione um bloco para iniciar. Cada bloco tem 3 desafios e um cronômetro de 1 hora. O tempo começa quando você iniciar o bloco.';
+    blocksLead.textContent = 'Selecione um bloco para iniciar. Cada bloco tem 3 desafios e um cronômetro de ' + mins + ' minutos. Se o tempo acabar, a contagem continua para medir o excedente.';
   }
 
-  if (rankingPanel) rankingPanel.hidden = isDesign;
+  if (rankingPanel) rankingPanel.hidden = isDesign || isSql;
   if (figmaPanel) figmaPanel.hidden = !isDesign;
   if (isDesign && figmaBlockSelect) {
     const current = Number(figmaBlockSelect.value) || 1;
@@ -1304,11 +1490,15 @@ function renderBlocksScreen() {
     else if (bs.finished) { statusLabel = 'Finalizado'; }
     else if (bs.started) { statusLabel = 'Em andamento'; statusClass = 'is-active'; }
 
+    const elapsedNow = getElapsedMs(bs);
+    const remainingNow = getDurationMs(lang) - elapsedNow;
     const timeInfo = bs.started
-      ? (bs.finished ? ('Tempo: ' + formatMsLong(bs.elapsedMs || getElapsedMs(bs))) : ('Restante: ' + formatMs(getRemainingMs(bs))))
+      ? (bs.finished
+        ? ('Tempo: ' + formatMsLong(bs.elapsedMs || elapsedNow))
+        : (remainingNow < 0 ? ('Excedido: +' + formatMs(Math.abs(remainingNow))) : ('Restante: ' + formatMs(remainingNow))))
       : (formatMs(getDurationMs(lang)) + ' disponíveis');
 
-    html += '<button class="block-card' + (isDesign ? ' block-card-design' : '') + '" type="button" data-block="' + b.block + '">';
+    html += '<button class="block-card' + (isDesign ? ' block-card-design' : '') + (isSql ? ' block-card-sql' : '') + '" type="button" data-block="' + b.block + '">';
     html += '  <div class="block-card-top">';
     html += '    <span class="block-number">Bloco ' + b.block + '</span>';
     html += '    <span class="block-status ' + statusClass + '">' + statusLabel + '</span>';
@@ -1324,11 +1514,11 @@ function renderBlocksScreen() {
     if (isDesign) {
       html += '    <span class="meta-item"><strong>1</strong> entrega</span>';
       html += '    <span class="meta-dot"></span>';
-      html += '    <span class="meta-item"><strong>60</strong> min</span>';
+      html += '    <span class="meta-item"><strong>' + Math.round(getDurationMs(lang)/60000) + '</strong> min</span>';
     } else {
       html += '    <span class="meta-item"><strong>' + total + '</strong> desafios</span>';
       html += '    <span class="meta-dot"></span>';
-      html += '    <span class="meta-item"><strong>60</strong> min</span>';
+      html += '    <span class="meta-item"><strong>' + Math.round(getDurationMs(lang)/60000) + '</strong> min</span>';
     }
     html += '    <span class="meta-dot"></span>';
     html += '    <span class="meta-item">' + escapeHtml(timeInfo) + '</span>';
@@ -1337,7 +1527,7 @@ function renderBlocksScreen() {
     html += '    <div class="block-progress-bar"><div class="block-progress-fill" style="width:' + pct + '%"></div></div>';
     html += '    <span class="block-progress-text">' + (isDesign ? (solved ? 'Entregue' : 'Pendente') : (solved + '/' + total)) + '</span>';
     html += '  </div>';
-    html += '  <span class="track-cta">' + (bs.started && !bs.finished ? 'Continuar bloco' : (bs.finished ? 'Rever bloco' : (isDesign ? 'Abrir briefing' : 'Iniciar bloco'))) + ' <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>';
+    html += '  <span class="track-cta">' + (bs.started && !bs.finished ? 'Continuar bloco' : (bs.finished ? 'Rever bloco' : (isDesign ? 'Abrir briefing' : (isSql ? 'Abrir bloco SQL' : 'Iniciar bloco')))) + ' <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>';
     html += '</button>';
   }
   blocksGrid.innerHTML = html;
@@ -1379,6 +1569,7 @@ function abandonBlock(lang, blockNum) {
   updateGlobalProgress();
   showToast('Bloco resetado. Você pode iniciar novamente quando quiser.');
   if (lang === 'figma') loadFigmaSubmissions(blockNum);
+  else if (lang === 'sql') { /* sem ranking no SQL */ }
   else loadRanking();
 }
 
@@ -1386,7 +1577,7 @@ function openStartBlockModal(lang, blockNum) {
   const b = getBlocks(lang).find((x) => x.block === blockNum);
   pendingAction = { type: 'start-block', lang, blockNum };
   modalTitle.textContent = 'Iniciar Bloco ' + blockNum + '?';
-  const durationLabel = '<strong>60 minutos</strong>';
+  const durationLabel = '<strong>' + Math.round(getDurationMs(lang)/60000) + ' minutos</strong>';
   const detail = lang === 'figma'
     ? 'Use o tempo para explorar o briefing, montar os componentes e prototipar no Figma.'
     : 'O tempo será contabilizado para este bloco até você concluir os desafios ou o tempo acabar.';
@@ -1518,28 +1709,47 @@ function renderChallenge() {
   if (!c) return;
   const cs = bs.challenges[c.id];
   const track = TRACKS[bs.lang];
+  const isSql = bs.lang === 'sql';
 
   sidebarLangLabel.textContent = track.label;
   sidebarTitle.textContent = 'Bloco ' + bs.block;
   sidebarBlockName.textContent = c.blockTitle;
 
-  challengeBreadcrumb.textContent = 'Bloco ' + c.block + ' · Desafio ' + c.id;
+  challengeBreadcrumb.textContent = 'Bloco ' + c.block + ' • Desafio ' + c.id;
   challengeTitle.textContent = c.title;
   challengeTimeTag.textContent = c.time;
   challengeContext.textContent = c.blockTitle;
   challengeDescription.textContent = c.description;
-  challengeExample.textContent = c.example;
-  challengeSignature.textContent = c.signature;
+  challengeExample.textContent = c.example || '';
+  challengeSignature.textContent = c.signature || c.expected || (isSql ? 'Comando SQL' : '');
   editor.value = cs ? cs.code : c.starterCode;
   editor.placeholder = track.editorPlaceholder;
+
+  const exampleLabel = document.querySelector('#challengeExampleWrap .example-label');
+  if (exampleLabel) exampleLabel.textContent = isSql ? 'Exemplo / dica' : 'Exemplo de uso';
+  const sigLabel = document.querySelector('.challenge-function-hint .example-label');
+  if (sigLabel) sigLabel.textContent = isSql ? 'Entrega esperada' : 'Função esperada';
+  const exampleWrap = document.getElementById('challengeExampleWrap');
+  if (exampleWrap) exampleWrap.style.display = c.example ? '' : 'none';
+  const sigWrap = document.querySelector('.challenge-function-hint');
+  if (sigWrap) sigWrap.style.display = (c.signature || c.expected || isSql) ? '' : 'none';
 
   if (blockScenario) blockScenario.textContent = c.blockScenario || '';
   if (blockFocus) blockFocus.textContent = c.blockFocus || '';
 
+  if (btnRun) btnRun.innerHTML = isSql
+    ? '<i class="fa-solid fa-list-check" aria-hidden="true"></i> Validar resposta'
+    : '<i class="fa-solid fa-play" aria-hidden="true"></i> Rodar testes';
+  if (btnReset) btnReset.title = isSql ? 'Restaurar rascunho inicial' : 'Restaurar código inicial';
+  const panelTitle = document.querySelector('.panel-editor .panel-title');
+  if (panelTitle) panelTitle.textContent = isSql ? 'Sua resposta SQL' : 'Sua solução';
+  const resultsPanelTitle = document.querySelector('.panel-results .panel-title');
+  if (resultsPanelTitle) resultsPanelTitle.textContent = isSql ? 'Validação da resposta' : 'Resultados dos testes';
+
   updateGutter();
   syncSolvedUI();
   clearResults();
-  editorStatus.textContent = '';
+  editorStatus.textContent = isSql ? 'A validação verifica critérios essenciais da resposta (não executa banco de dados).' : '';
   updateGlobalProgress();
 }
 
@@ -1568,7 +1778,9 @@ function syncSolvedUI() {
   }
 
   if (bs.finished) {
-    editorStatus.textContent = bs.timedOut ? 'Tempo do bloco encerrado. Você pode revisar suas soluções.' : (blockSolvedCount(bs) === blockTotalCount(bs.lang, bs.block) ? 'Bloco concluído.' : '');
+    editorStatus.textContent = bs.timedOut
+      ? (bs.lang === 'sql' ? 'Tempo do bloco encerrado. Você pode revisar suas respostas.' : 'Tempo do bloco encerrado. Você pode revisar suas soluções.')
+      : (blockSolvedCount(bs) === blockTotalCount(bs.lang, bs.block) ? 'Bloco concluído.' : '');
   }
 }
 
@@ -1580,9 +1792,10 @@ function updateGutter() {
 }
 
 function clearResults() {
-  resultsSummary.textContent = 'Execute sua solução para ver os resultados.';
+  const isSql = !!(getActiveBlockState() && getActiveBlockState().lang === 'sql');
+  resultsSummary.textContent = isSql ? 'Valide sua resposta para ver os critérios.' : 'Execute sua solução para ver os resultados.';
   resultsSummary.className = 'results-summary';
-  resultsList.innerHTML = '<div class="results-empty"><p>Nenhum teste executado ainda.</p></div>';
+  resultsList.innerHTML = '<div class="results-empty"><p>' + (isSql ? 'Nenhuma validação executada ainda.' : 'Nenhum teste executado ainda.') + '</p></div>';
 }
 // ==================== SCREEN FLOW ====================
 function showScreen(name) {
@@ -1724,7 +1937,7 @@ function renderFigmaWorkspace(blockNum) {
     designLevelTag.textContent = b.level;
     designLevelTag.title = b.levelNote;
   }
-  if (designTimeTag) designTimeTag.textContent = '60 min';
+  if (designTimeTag) designTimeTag.textContent = Math.round(getDurationMs('figma')/60000) + ' min';
 
   if (designStatusTag) {
     designStatusTag.classList.remove('solved');
@@ -2008,6 +2221,7 @@ function showFinishScreen(timedOut) {
   const bs = getActiveBlockState();
   if (!bs) return;
   const isDesign = bs.lang === 'figma';
+  const isSql = bs.lang === 'sql';
   const solved = blockSolvedCount(bs);
   const total = blockTotalCount(bs.lang, bs.block);
   const elapsed = bs.elapsedMs || getElapsedMs(bs);
@@ -2015,13 +2229,13 @@ function showFinishScreen(timedOut) {
   const blockMeta = getBlocks(bs.lang).find((b) => b.block === bs.block);
   const minutes = Math.round(getDurationMs(bs.lang) / 60000);
 
-  finishEyebrow.textContent = 'Bloco ' + bs.block + ' · ' + (TRACKS[bs.lang] ? TRACKS[bs.lang].label : bs.lang);
+  finishEyebrow.textContent = 'Bloco ' + bs.block + ' • ' + (TRACKS[bs.lang] ? TRACKS[bs.lang].label : bs.lang);
 
   if (isDesign) {
     const delivered = !!bs.figmaSubmitted;
     if (timedOut) {
       finishTitle.textContent = 'Tempo encerrado';
-      finishLead.textContent = 'O cronômetro de ' + minutes + ' minutos deste bloco de design chegou ao fim. Você ainda pode enviar ou revisar o link do Figma.';
+      finishLead.textContent = 'O tempo previsto de ' + minutes + ' minutos deste bloco terminou. O cronômetro continuou contando o excedente. Você ainda pode enviar ou revisar o link do Figma.';
     } else if (delivered) {
       finishTitle.textContent = 'Entrega registrada!';
       finishLead.textContent = 'Seu protótipo do bloco "' + (blockMeta ? blockMeta.title : bs.block) + '" está na galeria e já pode receber votos de validação.';
@@ -2031,10 +2245,23 @@ function showFinishScreen(timedOut) {
     }
     if (finishSolvedLabel) finishSolvedLabel.textContent = 'Entrega do Figma';
     finishSolved.textContent = delivered ? 'Enviada' : 'Pendente';
+  } else if (isSql) {
+    if (timedOut) {
+      finishTitle.textContent = 'Tempo encerrado';
+      finishLead.textContent = 'O tempo previsto de ' + minutes + ' minutos deste bloco terminou. O cronômetro continuou contando o excedente. Você pode rever suas respostas SQL ou voltar para escolher outro bloco.';
+    } else if (solved === total) {
+      finishTitle.textContent = 'Bloco concluído!';
+      finishLead.textContent = 'Você concluiu todos os desafios SQL do bloco "' + (blockMeta ? blockMeta.title : bs.block) + '". Revise suas respostas e siga para o próximo bloco.';
+    } else {
+      finishTitle.textContent = 'Sessão do bloco';
+      finishLead.textContent = 'Confira seu desempenho neste bloco SQL.';
+    }
+    if (finishSolvedLabel) finishSolvedLabel.textContent = 'Desafios validados';
+    finishSolved.textContent = solved + '/' + total;
   } else {
     if (timedOut) {
       finishTitle.textContent = 'Tempo encerrado';
-      finishLead.textContent = 'O cronômetro de ' + minutes + ' minutos deste bloco chegou ao fim. Você pode rever suas respostas ou voltar para escolher outro bloco.';
+      finishLead.textContent = 'O tempo previsto de ' + minutes + ' minutos deste bloco terminou. O cronômetro continuou contando o excedente. Você pode rever suas respostas ou voltar para escolher outro bloco.';
     } else if (solved === total) {
       finishTitle.textContent = 'Bloco concluído!';
       finishLead.textContent = 'Você resolveu todos os desafios do bloco "' + (blockMeta ? blockMeta.title : bs.block) + '". Confira seu desempenho.';
@@ -2049,15 +2276,17 @@ function showFinishScreen(timedOut) {
   finishTime.textContent = formatMsLong(elapsed);
   finishRemaining.textContent = formatMsLong(remaining);
 
-  if (finishSaveBox) finishSaveBox.hidden = isDesign;
+  if (finishSaveBox) finishSaveBox.hidden = isDesign || isSql;
   if (btnFinishReview) {
     btnFinishReview.innerHTML = isDesign
       ? '<i class="fa-solid fa-file-lines" aria-hidden="true"></i> Rever briefing'
-      : '<i class="fa-solid fa-eye" aria-hidden="true"></i> Rever desafios';
+      : (isSql
+        ? '<i class="fa-solid fa-eye" aria-hidden="true"></i> Rever respostas'
+        : '<i class="fa-solid fa-eye" aria-hidden="true"></i> Rever desafios');
   }
 
   refreshNameUI();
-  if (saveResultNote && !isDesign) {
+  if (saveResultNote && !isDesign && !isSql) {
     if (isFirebaseConfigured()) {
       saveResultNote.textContent = 'Informe seu nome para salvar seu tempo neste bloco.';
     } else {
@@ -2065,7 +2294,7 @@ function showFinishScreen(timedOut) {
     }
     saveResultNote.className = 'finish-save-note';
   }
-  if (btnSaveResult && !isDesign) { btnSaveResult.disabled = false; btnSaveResult.textContent = 'Salvar resultado'; }
+  if (btnSaveResult && !isDesign && !isSql) { btnSaveResult.disabled = false; btnSaveResult.textContent = 'Salvar resultado'; }
   showScreen('finish');
 }
 
@@ -2115,6 +2344,8 @@ function selectLanguage(lang) {
   if (lang === 'figma') {
     if (figmaBlockSelect) figmaBlockSelect.value = '1';
     loadFigmaSubmissions(1);
+  } else if (lang === 'sql') {
+    // Sem ranking/persistência para SQL nesta versão.
   } else {
     if (rankingBlockSelect) rankingBlockSelect.value = String(state.activeBlock || 1);
     loadRanking();
@@ -2124,6 +2355,7 @@ function selectLanguage(lang) {
 chooseJs.addEventListener('click', () => selectLanguage('javascript'));
 choosePy.addEventListener('click', () => selectLanguage('python'));
 if (chooseFigma) chooseFigma.addEventListener('click', () => selectLanguage('figma'));
+if (chooseSql) chooseSql.addEventListener('click', () => selectLanguage('sql'));
 
 btnBackHome.addEventListener('click', goHome);
 btnBackBlocks.addEventListener('click', goBlocks);
@@ -2274,7 +2506,7 @@ if (btnDesignFinish) {
     const bs = getActiveBlockState();
     if (!bs) return;
     bs.finished = true;
-    bs.timedOut = false;
+    // mantém bs.timedOut se já excedeu
     bs.finishTime = Date.now();
     bs.elapsedMs = getElapsedMs(bs);
     saveState();
@@ -2375,7 +2607,7 @@ function getDb() {
 
 async function saveBlockResult() {
   const bs = getActiveBlockState();
-  if (!bs) return;
+  if (!bs || bs.lang === 'figma' || bs.lang === 'sql') return;
   const name = setPlayerName(playerNameInput ? playerNameInput.value : getPlayerName());
   refreshNameUI();
   if (name.length < 2) {
@@ -2591,7 +2823,7 @@ function init() {
   if (state.lang === 'figma') {
     if (figmaBlockSelect) figmaBlockSelect.value = String(state.activeBlock || 1);
     loadFigmaSubmissions(Number(figmaBlockSelect ? figmaBlockSelect.value : 1) || 1);
-  } else if (state.lang) {
+  } else if (state.lang && state.lang !== 'sql') {
     if (rankingBlockSelect) rankingBlockSelect.value = String(state.activeBlock || 1);
     loadRanking();
   }

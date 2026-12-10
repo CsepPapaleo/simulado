@@ -337,7 +337,7 @@ h1, h2, h3, p {
 /* Track cards */
 .track-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
   margin-bottom: 24px;
 }
@@ -1723,6 +1723,8 @@ h1, h2, h3, p {
 .timer-pill.running .timer-icon { color: var(--accent); }
 .timer-pill.warning .timer-icon { color: #B86A00; }
 .timer-pill.danger .timer-icon { color: var(--danger); }
+.timer-pill.overtime { background:#FDECEC; border-color:#F2CACA; color:#9F2E2E; }
+.timer-pill.overtime .timer-value, .timer-pill.overtime .timer-icon { color:#9F2E2E; }
 .progress-pill i { color: var(--accent); font-size: 13px; }
 .name-pill i { color: var(--ink-soft); font-size: 13px; }
 
@@ -1920,6 +1922,22 @@ h1, h2, h3, p {
 .track-card-figma:hover { border-color: #F2C9BC; box-shadow: 0 10px 28px rgba(242,78,30,0.08); }
 .track-badge-figma { background: #FFF1ED; color: #D4552A; }
 .block-card-design .block-subtitle { margin: -2px 0 10px; color: var(--ink-soft); font-size: 13px; font-weight: 500; }
+
+/* ==================== SQL / MYSQL TRACK ==================== */
+.track-icon-sql {
+  background: #EAF3F7;
+  color: #2F6F8F;
+  border: 1px solid #D3E4EC;
+  font-size: 20px;
+}
+.track-card-sql:hover {
+  border-color: #B9D5E3;
+  box-shadow: 0 10px 28px rgba(47, 111, 143, 0.10);
+}
+.track-badge-sql { background: #EAF5FA; color: #2F6F8F; }
+.block-card-sql { border-top: 3px solid #5D9DB8; }
+.block-card-sql .block-number { color: #2F6F8F; }
+.block-card-sql .block-progress-fill { background: linear-gradient(90deg, #4F93AF, #2F6F8F); }
 .figma-panel { margin-top: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; box-shadow: var(--shadow); }
 .figma-header { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:16px; }
 .figma-heading { display:flex; align-items:flex-start; gap:14px; }

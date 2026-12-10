@@ -44,8 +44,8 @@
         <p class="eyebrow">Treino prático para competidores</p>
         <h1>Resolva desafios de lógica.<br><span class="accent">Um bloco por vez.</span></h1>
         <p class="hero-lead">
-          Escolha entre as trilhas de código e a trilha de prototipagem no Figma. Selecione um bloco temático,
-          cumpra o desafio dentro do tempo e compartilhe sua entrega com a turma.
+          Escolha uma trilha, selecione um bloco temático e cumpra o desafio dentro do tempo.
+          Você pode praticar lógica em código, prototipagem no Figma e consultas/modelagem em MySQL.
         </p>
       </section>
 
@@ -62,7 +62,7 @@
             <span class="meta-dot"></span>
             <span class="meta-item"><strong>12</strong> desafios</span>
             <span class="meta-dot"></span>
-            <span class="meta-item"><strong>1h</strong> por bloco</span>
+            <span class="meta-item"><strong>90 min</strong> por bloco</span>
           </div>
           <span class="track-cta">Ver blocos <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
         </button>
@@ -79,7 +79,7 @@
             <span class="meta-dot"></span>
             <span class="meta-item"><strong>12</strong> desafios</span>
             <span class="meta-dot"></span>
-            <span class="meta-item"><strong>1h</strong> por bloco</span>
+            <span class="meta-item"><strong>90 min</strong> por bloco</span>
           </div>
           <span class="track-cta">Ver blocos <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
         </button>
@@ -87,7 +87,7 @@
         <button class="track-card track-card-figma" id="chooseFigma" data-lang="figma">
           <div class="track-card-top">
             <div class="track-icon track-icon-figma"><i class="fa-brands fa-figma" aria-hidden="true"></i></div>
-            <span class="track-badge track-badge-figma">Novo</span>
+            <span class="track-badge track-badge-figma">Design</span>
           </div>
           <h2>Figma</h2>
           <p>Prototipagem de telas para o Centro de Distribuição LogiFlow: portaria, estoque, cotação e expedição.</p>
@@ -96,9 +96,26 @@
             <span class="meta-dot"></span>
             <span class="meta-item"><strong>4</strong> briefings</span>
             <span class="meta-dot"></span>
-            <span class="meta-item"><strong>60 min</strong> por bloco</span>
+            <span class="meta-item"><strong>90 min</strong> por bloco</span>
           </div>
           <span class="track-cta">Ver briefings <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+        </button>
+
+        <button class="track-card track-card-sql" id="chooseSql" data-lang="sql">
+          <div class="track-card-top">
+            <div class="track-icon track-icon-sql"><i class="fa-solid fa-database" aria-hidden="true"></i></div>
+            <span class="track-badge track-badge-sql">Novo</span>
+          </div>
+          <h2>MySQL</h2>
+          <p>Modelagem e consultas SQL para o almoxarifado da LogiFlow: normalização, DDL/DML, relacionamentos e relatórios.</p>
+          <div class="track-meta">
+            <span class="meta-item"><strong>4</strong> blocos</span>
+            <span class="meta-dot"></span>
+            <span class="meta-item"><strong>12</strong> desafios</span>
+            <span class="meta-dot"></span>
+            <span class="meta-item"><strong>90 min</strong> por bloco</span>
+          </div>
+          <span class="track-cta">Ver blocos <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
         </button>
       </section>
 
@@ -106,22 +123,22 @@
         <div class="note">
           <span class="note-icon" aria-hidden="true"><i class="fa-solid fa-stopwatch"></i></span>
           <div>
-            <strong>60 minutos por bloco</strong>
-            <p>Cada bloco de JavaScript, Python ou Figma tem 60 minutos para resolver o desafio ou concluir o briefing e a prototipagem.</p>
+            <strong>90 minutos por bloco</strong>
+            <p>Todas as trilhas funcionam por blocos: cada bloco tem 60 minutos e você pode revisar ou resetar antes de começar.</p>
           </div>
         </div>
         <div class="note">
           <span class="note-icon" aria-hidden="true"><i class="fa-solid fa-circle-check"></i></span>
           <div>
-            <strong>Validação automática</strong>
-            <p>Rode os testes e receba feedback imediato sobre a sua solução.</p>
+            <strong>Feedback por trilha</strong>
+            <p>JS/Python validam testes automaticamente; Figma recebe link e validação da turma; MySQL usa checklist guiado por critérios.</p>
           </div>
         </div>
         <div class="note">
-          <span class="note-icon" aria-hidden="true"><i class="fa-solid fa-layer-group"></i></span>
+          <span class="note-icon" aria-hidden="true"><i class="fa-solid fa-database"></i></span>
           <div>
-            <strong>Entrega e validação no Figma</strong>
-            <p>Envie o link do protótipo e receba votos de validação dos colegas. Os votos não contam para o ranking.</p>
+            <strong>Banco de dados na prática</strong>
+            <p>A trilha MySQL traz cenários reais da LogiFlow com modelagem, DDL/DML e relatórios analíticos em SQL.</p>
           </div>
         </div>
       </section>
@@ -135,7 +152,7 @@
         </button>
         <p class="eyebrow">Escolha um bloco</p>
         <h1 class="page-title" id="blocksTitle">Blocos de JavaScript</h1>
-        <p class="page-lead" id="blocksLead">Selecione um bloco para iniciar. Cada bloco tem 3 desafios e um cronômetro de 1 hora. O tempo começa quando você iniciar o bloco.</p>
+        <p class="page-lead" id="blocksLead">Selecione um bloco para iniciar. Cada bloco tem 3 desafios e um cronômetro de 90 minutos. Se o tempo acabar, a contagem continua para medir o excedente.</p>
       </div>
 
       <div class="blocks-grid" id="blocksGrid">
@@ -365,7 +382,7 @@
               <p class="design-subtitle" id="designSubtitle">Tela de Validação de Acesso</p>
               <div class="challenge-tags">
                 <span class="tag" id="designLevelTag">Baixo</span>
-                <span class="tag" id="designTimeTag">60 min</span>
+                <span class="tag" id="designTimeTag">90 min</span>
                 <span class="tag tag-status" id="designStatusTag">Pendente</span>
               </div>
             </div>
